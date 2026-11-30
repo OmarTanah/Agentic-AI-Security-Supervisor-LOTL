@@ -1,23 +1,32 @@
-# Layer 2: ReAct Agent Core — Implementation Plan
+# 🧠 LOTL-ARIA: Layer 2 Specification
 
-## Phase 2.1: State Machine Skeleton (No LLM yet)
-- [ ] Create `src/layer2/state.py` with the `AgentState` TypedDict.
-- [ ] Create `src/layer2/graph.py` with an empty LangGraph `StateGraph`.
-- [ ] Create `tests/layer2/test_state.py` to verify state initialization.
+## 1. Objective
+Build an autonomous, read-only ReAct Agent using LangGraph that investigates high-signal events, gathers context via tools, and outputs a structured verdict.
 
-## Phase 2.2: Investigation Tools (Pure Functions)
-- [ ] Create `src/layer2/tools/gtfobins.py` with `check_gtfobins(binary: str) -> dict`.
-- [ ] Create `src/layer2/tools/baseline.py` with `get_user_baseline(username: str) -> dict`.
-- [ ] Create `src/layer2/tools/recent_events.py` with `query_recent_events(host: str) -> list`.
-- [ ] Write Pytest tests for EACH tool using mock data.
+## 2. Context
+The Agent iteratively reasons (Thought → Action → Observation) to build context, acting like a Tier-1 SOC analyst.
 
-## Phase 2.3: The ReAct Loop (LLM Integration)
-- [ ] Create `src/layer2/prompts.py` with the System Prompt (dual hypotheses, confidence rules).
-- [ ] Connect to Ollama via `langchain_ollama.ChatOllama`.
-- [ ] Implement the `thought_node`, `action_node`, `observation_node`, and `evaluate_node`.
-- [ ] Enforce `max_iterations = 10` and confidence thresholds (≥0.8 malicious, ≤0.2 benign).
+## 3. Data
+- **Input:** Normalized events from Layer 1.
+- **Tools:** SQLite, `psutil`, GTFOBins catalogs, Wazuh Indexer.
+- **LLM Providers:** Groq, Google Gemini.
 
-## Phase 2.4: Integration with Layer 1
-- [ ] Create `src/layer2/agent.py` with `run_agent(event: dict) -> dict`.
-- [ ] Connect the Flask `dispatch` function (Layer 1) to call `run_agent`.
-- [ ] Test end-to-end: `sudo find` → Layer 1 → Layer 2 → Final Answer in SQLite.
+## 4. Requirements
+- **LangGraph State Machine:** `thought_node`, `action_node`, `observation_node`, `evaluate_node`.
+- **Pydantic Output:** Must use `llm.with_structured_output()` to guarantee JSON schema.
+- **Skill Loading:** Must dynamically load rules from `skills/lotl-investigation/SKILL.md`.
+- **Tools:** `check_gtfobins`, `get_user_baseline`, `get_process_tree`, `query_wazuh_logs`.
+- **LLM Fallback Chain:** Seamlessly try the next model if one fails.
+
+## 5. Edge Cases
+- **Infinite Loops:** Force final answer at `iteration >= 10`.
+- **The GTFOBins Trap:** The Skill file handles the Dual-Use rule.
+
+## 6. Constraints
+- **Strictly Read-Only:** Agent cannot execute actions.
+- **Deterministic Tools:** Use `rapidfuzz`.
+
+## 7. Done When
+- 22 tests passing.
+- `python -m src.layer2.agent tests/fixtures/mock_event.json` outputs `verdict: malicious`.
+- F1-Score ≥ 85%.
