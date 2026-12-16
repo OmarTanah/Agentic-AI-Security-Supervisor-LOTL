@@ -1,32 +1,7 @@
-# 📥 LOTL-ARIA: Layer 1 Specification
+# Layer 1 · V4 delivery contract
 
-## 1. Objective
-Build a secure, asynchronous ingestion pipeline that receives raw Linux events from Wazuh, normalizes them, filters out benign noise, and saves high-signal events to a local database.
+Start one webhook process with four background threads on an isolated machine. The authenticated endpoint accepts up to 100 events and 256 KiB per JSON request. Low-severity auditd records outside the catalog filter remain local history. For eligible events SQLite atomically persists the event, dedup key and job before acceptance. Identical event IDs share one job for its retention period. The short-term content window remains 60 seconds. Capacity is 100 active jobs. A partial batch can receive 503 and be retried as a whole; accepted IDs remain idempotent. Explicit dispatch overrides are test adapters only.
 
-## 2. Context
-Wazuh generates thousands of benign events per hour. Layer 1 acts as the "Triage Nurse," stopping the firehose and only passing suspicious events to Layer 2.
+Jobs transition through pending, processing, retry, completed or failed. A stale claim can be recovered after 240 seconds. Model errors are retried twice before a terminal error. A late claim cannot overwrite a newer claim. This is at-least-once delivery with a single stored verdict, not exactly-once API billing. Notification export is best effort after SQLite commit. Startup pruning retains active jobs. Use a new database for a first run and protect the raw SQLite and spool directories.
 
-## 3. Data
-- **Input:** Wazuh Manager `archives.json`.
-- **Output:** SQLite `audit.db` (normalized events table).
-- **Knowledge Base:** `data/gtfobins.json`.
-
-## 4. Requirements
-- **Flask Webhook:** Runs on port 5000.
-- **Asynchronous Processing:** Uses `threading` to return `202 Accepted` immediately.
-- **De-obfuscation:** Decodes Base64, Hex, ANSI-C.
-- **Deduplication:** Hashes events and drops duplicates within 60 seconds.
-- **Dynamic Filtering:** Drops `auditd` events if the binary is not in GTFOBins.
-- **Provenance Labeling:** Marks the command as `untrusted`.
-
-## 5. Edge Cases
-- Duplicated logs from `auth.log` and `journald`.
-- Missing fields in malformed JSON.
-- The Wazuh forwarder requires `sudo` to read archives.
-
-## 6. Constraints
-- Strictly Python 3.10+.
-- No system execution.
-
-## 7. Done When
-- Running `sudo find /var/log ...` successfully triggers the webhook and saves to SQLite.
+The forwarder checkpoints delivered or durably spooled batches. If delivery and spooling both fail, the batch is retried at its prior offset. Oversized single records are isolated in the local .oversized file for manual review. Replay runs at startup and roughly every minute. A missing or unreadable archive, unrecoverable disk failure or rotation while offline can still require manual reconciliation. First launch tails new data unless ARIA_FORWARDER_FROM_START=1. The source must retain unread data for recovery.
