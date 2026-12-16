@@ -1,4 +1,5 @@
 """Layer 1 to Layer 2 agent entry point."""
+
 import argparse
 import json
 import os
@@ -7,57 +8,70 @@ from typing import Any
 from dotenv import load_dotenv
 
 from .graph import graph
+from .scoring import VALID_VERDICTS
 from .state import create_initial_state
 
 
 def _structured_answer(result: dict[str, Any]) -> dict[str, Any]:
     """Convert the completed graph state into the public agent response."""
-    confidence = float(result.get("confidence", 0.5))
-    final_answer = result.get("final_answer", "")
-    reasoning = str(result.get("reasoning") or final_answer or result.get("thought", ""))
-    verdict = str(result.get("verdict", "")).lower()
-    if result.get("reasoning") and verdict in ("malicious", "benign", "investigate"):
-        return {
-            "verdict": verdict,
-            "confidence": confidence,
-            "reasoning": reasoning,
-        }
+    verdict = str(result.get("verdict") or "investigate").lower()
+    if verdict not in (*VALID_VERDICTS, "error"):
+        verdict = "investigate"
+    risk = None if verdict == "error" else float(result["confidence"])
+    return {
+        "verdict": verdict,
+        "risk_score": risk,
+        "confidence": risk,
+        **{
+            k: result[k]
+            for k in (
+                "proposal",
+                "proposed_verdict",
+                "observations",
+                "validation_issues",
+                "model_calls",
+                "tool_attempts",
+                "tool_failures",
+                "tools_called",
+                "stop_reason",
+            )
+        },
+        "trace": [{"action": x["action"], "forced": x["forced"]} for x in result["history"]],
+        "reasoning": str(result.get("reasoning") or result.get("final_answer") or ""),
+        "evidence": list(result.get("evidence") or []),
+        "iterations": int(result.get("iteration", 0)),
+    }
 
-    try:
-        parsed_answer = json.loads(reasoning)
-    except (TypeError, ValueError, json.JSONDecodeError):
-        parsed_answer = None
-    if isinstance(parsed_answer, dict):
-        return {
-            "verdict": str(parsed_answer.get("verdict", "investigate")),
-            "confidence": float(parsed_answer.get("confidence", confidence)),
-            "reasoning": str(parsed_answer.get("reasoning", reasoning)),
-        }
 
-    verdict = "malicious" if confidence >= 0.8 else "benign" if confidence <= 0.2 else "investigate"
-    return {"verdict": verdict, "confidence": confidence, "reasoning": reasoning}
+def _error_answer(message: str) -> dict[str, Any]:
+    return _structured_answer(
+        dict(
+            create_initial_state(),
+            verdict="error",
+            stop_reason="configuration_or_runtime_error",
+            reasoning=message,
+        )
+    )
 
 
-def run_agent(event: dict) -> dict:
+def run_agent(event: dict, *, model: Any = None) -> dict:
     """Run the Layer 2 investigation for one normalized Layer 1 event."""
     load_dotenv()
-    if not os.getenv("GOOGLE_API_KEY"):
-        return {
-            "verdict": "error",
-            "confidence": 0.0,
-            "reasoning": "GOOGLE_API_KEY is missing. Set it in the environment or a .env file.",
-        }
+    if model is None and not (os.getenv("GROQ_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+        return _error_answer(
+            "GROQ_API_KEY or GOOGLE_API_KEY is missing. Set one in the environment or a .env file."
+        )
 
     try:
         initial_state = create_initial_state(event)
-        result = graph.invoke(initial_state)
+        # Each loop is 3 graph steps (thought, action, evaluate); leave headroom above max_iterations.
+        config = {"recursion_limit": 3 * initial_state["max_iterations"] + 5}
+        if model is not None:
+            config["configurable"] = {"model": model}
+        result = graph.invoke(initial_state, config=config)
         return _structured_answer(result)
     except Exception as error:
-        return {
-            "verdict": "error",
-            "confidence": 0.0,
-            "reasoning": f"Agent investigation failed: {error}",
-        }
+        return _error_answer(f"Agent investigation failed ({type(error).__name__}).")
 
 
 def main() -> None:
