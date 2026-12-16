@@ -10,6 +10,9 @@ import re
 
 MAX_DEPTH = 3
 
+_HEX_DUMP = re.compile(r"""echo\s+(?:-n\s+)?['"]?([0-9a-fA-F]{8,})['"]?\s*\|\s*xxd\s+-r\s+-p(?:\s*\|\s*(?:ba|z|da)?sh)?""")
+_REV = re.compile(r"""echo\s+(?:-n\s+)?(?:'([^']+)'|"([^"]+)"|(\S+))\s*\|\s*rev(?:\s*\|\s*(?:ba|z|da)?sh)?""")
+_SINGLE_Q = re.compile(r"(?<=\w)'(\w*)'(?=\w)")  # w'h'oami  ->  whoami
 _B64_PIPE = re.compile(
     r"""echo\s+(?:-n\s+)?['"]?([A-Za-z0-9+/=]{8,})['"]?\s*\|\s*base64\s+(?:-d|--decode)(?:\s*\|\s*(?:ba|z|da)?sh)?""")
 _B64_HERE = re.compile(
@@ -20,6 +23,7 @@ _EMPTY_QUOTES = re.compile(r"(?<=\w)(?:''|\"\")(?=\w)")
 _BACKSLASH_LETTER = re.compile(r"\\(?=[A-Za-z])")
 _IFS = re.compile(r"\$\{IFS(?:%%[^}]*)?\}|\$IFS(?:\$\d)?")
 _WS = re.compile(r"\s+")
+_COMMAND_SPLIT = re.compile(r"(\|\||&&|\||;)")
 
 
 def _try_b64(blob: str):
@@ -40,6 +44,21 @@ def _decode_ansi_c(match: re.Match) -> str:
     return body
 
 
+def _strip_command_backslashes(cmd: str) -> str:
+    """Remove w\\h\\o\\a\\m\\i style backslashes, but only from the first word of each command part.
+
+    Arguments such as printf 'a\\nb' keep their escapes, and a literal \\n elsewhere no longer disables the check.
+    """
+    parts = _COMMAND_SPLIT.split(cmd)
+    for index in range(0, len(parts), 2):  # odd items are the separators
+        words = parts[index].lstrip().split(" ", 1)
+        if words and _BACKSLASH_LETTER.search(words[0]):
+            lead = parts[index][: len(parts[index]) - len(parts[index].lstrip())]
+            words[0] = _BACKSLASH_LETTER.sub("", words[0])
+            parts[index] = lead + " ".join(words)
+    return "".join(parts)
+
+
 def _one_pass(cmd: str, flags: set) -> str:
     out = cmd
 
@@ -53,6 +72,23 @@ def _one_pass(cmd: str, flags: set) -> str:
     out = _B64_PIPE.sub(b64_sub, out)
     out = _B64_HERE.sub(b64_sub, out)
 
+    def hex_sub(m):
+        try:
+            decoded = bytes.fromhex(m.group(1)).decode("utf-8")
+        except (ValueError, UnicodeDecodeError):
+            return m.group(0)
+        if not decoded.isprintable():
+            return m.group(0)
+        flags.add("hex_dump")
+        return decoded
+
+    def rev_sub(m):
+        flags.add("reversed")
+        return (m.group(1) or m.group(2) or m.group(3))[::-1]
+
+    out = _HEX_DUMP.sub(hex_sub, out)
+    out = _REV.sub(rev_sub, out)
+
     if _ANSI_C.search(out):
         out = _ANSI_C.sub(_decode_ansi_c, out)
         flags.add("ansi_c_quoting")
@@ -65,8 +101,12 @@ def _one_pass(cmd: str, flags: set) -> str:
     if _EMPTY_QUOTES.search(out):
         out = _EMPTY_QUOTES.sub("", out)
         flags.add("quote_splitting")
-    if _BACKSLASH_LETTER.search(out) and "\\n" not in out:
-        out = _BACKSLASH_LETTER.sub("", out)
+    if _SINGLE_Q.search(out):
+        out = _SINGLE_Q.sub(r"\1", out)
+        flags.add("quote_splitting")
+    stripped = _strip_command_backslashes(out)
+    if stripped != out:
+        out = stripped
         flags.add("backslash_insertion")
     return _WS.sub(" ", out).strip()
 

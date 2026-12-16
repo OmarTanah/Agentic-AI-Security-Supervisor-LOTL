@@ -10,18 +10,24 @@ agent. Key design points:
 """
 import hashlib
 import re
+import time
 from datetime import datetime, timezone
+from pathlib import PurePosixPath
 
 from .deobfuscator import deobfuscate
+from .process_context import audit_serial, parse_syscall
+
+MAX_COMMAND_CHARS = 4096     # longer commands are cut (and marked "truncated") before any regex runs
+MAX_FULL_LOG_CHARS = 16384
 
 SHELL_NET_PATTERNS = [
-    r"/dev/(tcp|udp)/", r"\bnc(at)?\b.*\s-e\b", r"\bsocat\b.*exec", r"\bmkfifo\b",
-    r"\bbash\s+-i\b", r"\b(curl|wget)\b.*\|\s*(ba|z|da)?sh\b",
-    r"\bpython[23]?\s+-c\b.*socket", r"\bperl\s+-e\b.*socket",
+    r"/dev/(tcp|udp)/", r"\bnc(at)?\b.{0,200}\s-e\b", r"\bsocat\b.{0,200}exec", r"\bmkfifo\b",
+    r"\bbash\s+-i\b", r"\b(curl|wget)\b.{0,200}\|\s*(ba|z|da)?sh\b",
+    r"\bpython[23]?\s+-c\b.{0,200}socket", r"\bperl\s+-e\b.{0,200}socket",
 ]
 PRIV_ESC_PATTERNS = [
-    r"\bsudo\b.*\b(find|vim?|awk|nano|less|more|tar|env|nmap|perl|python[23]?)\b.*(-exec|:!|system|/bin/(ba)?sh|--checkpoint-action)",
-    r"\bchmod\s+[0-7]*[4-7][0-7]{2}\b.*", r"\bchmod\s+u\+s\b",
+    r"\bsudo\b.{0,200}\b(find|vim?|awk|nano|less|more|tar|env|nmap|perl|python[23]?)\b.{0,200}(-exec|:!|system|/bin/(ba)?sh|--checkpoint-action)",
+    r"\bchmod\s+[2-7][0-7]{3}\b", r"\bchmod\s+[ugoa]*[+=][rwxX]*s",
 ]
 INJECTION_HINTS = [
     r"ignore (all )?(previous|prior) instructions", r"you are now", r"system prompt",
@@ -45,7 +51,7 @@ _AUDIT_ARG = re.compile(r'\ba(\d+)=(?:"([^"]*)"|([0-9A-Fa-f]+))')
 
 def _parse_full_log(event: dict):
     """Fallback when Wazuh decoders did not populate `data` (raw event / archives)."""
-    log = event.get("full_log") or ""
+    log = (event.get("full_log") or "")[:MAX_FULL_LOG_CHARS]
     m = _SUDO_LOG.search(log)
     if m:
         event.setdefault("data", {}).update({"srcuser": m["user"], "dstuser": m["dst"],
@@ -85,8 +91,56 @@ def _extract_command(alert: dict):
     return None, "unknown"
 
 
+_SUDO_OPTS_WITH_ARG = {
+    "-u", "-g", "-h", "-p", "-C", "-D", "-R", "-T", "-r", "-t", "-U",
+    "--user", "--group", "--host", "--prompt", "--chdir", "--chroot", "--role", "--type",
+    "--close-from", "--command-timeout", "--other-user",
+}
+_ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+
+
+def extract_binary(command: str) -> str:
+    """Return the executable name of a command (sudo, its options and VAR=val prefixes are skipped)."""
+    tokens = (command or "").split()
+    i, n = 0, len(tokens)
+    while i < n:
+        token = tokens[i]
+        if PurePosixPath(token).name == "sudo":
+            i += 1
+            while i < n and tokens[i].startswith("-"):
+                option = tokens[i]
+                i += 1
+                if option == "--":
+                    break
+                if option in _SUDO_OPTS_WITH_ARG and i < n:
+                    i += 1
+            continue
+        if _ENV_ASSIGN.match(token):
+            i += 1
+            continue
+        return PurePosixPath(token.strip("'\"")).name
+    return ""
+
+
 def _bump(sev: str, steps: int = 1) -> str:
     return _SEV_ORDER[min(_SEV_ORDER.index(sev) + steps, len(_SEV_ORDER) - 1)]
+
+
+_UNSET_IDS = ("4294967295", "-1", "unset")
+
+
+def _usable_id(value):
+    """auditd uses 4294967295 (or -1) for "no login user"; treat it as missing."""
+    return None if value in (None, "") or str(value) in _UNSET_IDS else str(value)
+
+
+def extract_user(alert: dict):
+    """Return (user, user_id): the name when known, else the numeric auid, else the numeric uid."""
+    auid = _usable_id(_get(alert, "data.audit.auid"))
+    uid = _usable_id(_get(alert, "data.audit.uid"))
+    user_id = auid or uid
+    user = _get(alert, "data.srcuser") or auid or uid or "unknown"
+    return str(user), user_id
 
 
 def compute_severity(command: str, flags: list, user: str, source: str = ""):
@@ -101,7 +155,7 @@ def compute_severity(command: str, flags: list, user: str, source: str = ""):
         sev = _bump(sev); reasons.append("priv_esc_pattern")
     if flags:
         sev = _bump(sev); reasons.append("obfuscation:" + ",".join(flags))
-    if user == "root" and sev == "low":
+    if user in ("root", "0") and sev == "low":
         sev = "medium"; reasons.append("root_context")
     return sev, reasons
 
@@ -115,25 +169,34 @@ def normalize(alert: dict):
     command, source = _extract_command(alert)
     if not command:
         return None
+    command = str(command)
+    truncated = len(command) > MAX_COMMAND_CHARS
+    command = command[:MAX_COMMAND_CHARS]
     clean, flags, passes = deobfuscate(command)
     host = _get(alert, "agent.name", "unknown-host")
-    user = _get(alert, "data.srcuser") or _get(alert, "data.audit.auid") or _get(alert, "data.audit.uid") or "unknown"
+    user, user_id = extract_user(alert)
     severity, reasons = compute_severity(clean, flags, user, source)
-    inj = [p for p in INJECTION_HINTS if re.search(p, command, re.I)]
+    inj = [p for p in INJECTION_HINTS if re.search(p, command, re.I) or re.search(p, clean, re.I)]
     key = event_key(host, user, clean)
     return {
-        "event_id": hashlib.sha256((key + str(alert.get("id", alert.get("timestamp", "")))).encode()).hexdigest()[:16],
+        "event_id": hashlib.sha256((key + str(alert.get("id") or alert.get("timestamp") or time.time_ns())).encode()).hexdigest()[:16],
+        "source_id": alert.get("id"),
         "dedup_key": key,
         "timestamp": alert.get("timestamp") or datetime.now(timezone.utc).isoformat(),
         "host": host,
         "agent_id": _get(alert, "agent.id", "000"),
         "user": user,
+        "user_id": user_id,
         "effective_user": _get(alert, "data.dstuser", user),
         "cwd": _get(alert, "data.pwd"),
         "tty": _get(alert, "data.tty"),
         "source": source,
         "command_raw": command,
         "command_clean": clean,
+        "truncated": truncated,
+        "binary": extract_binary(clean),
+        "audit_serial": audit_serial(alert),
+        "process": parse_syscall(alert),
         "obfuscation_flags": flags,
         "deobf_passes": passes,
         "decoder": _get(alert, "decoder.name"),
