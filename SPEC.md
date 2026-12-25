@@ -1,3 +1,5 @@
+> Historical project roadmap. For V4 implementation, see LAYER1_SPEC.md and LAYER2_SPEC.md. Layers 3 and 4 are not implemented. No response actions are enabled and performance targets remain unverified.
+
 # 📋 LOTL-ARIA: Project Specification
 
 ## 1. Objective

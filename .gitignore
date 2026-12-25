@@ -21,3 +21,16 @@ data/*.db
 # IDE settings
 .vscode/
 .idea/
+# V4 runtime state and reports
+.env.*
+!.env.example
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+*.jsonl
+*.jsonl.*
+data/forwarder_state.json*
+reports/
+.ruff_cache/
+.coverage

@@ -1,32 +1,9 @@
-# 🧠 LOTL-ARIA: Layer 2 Specification
+# Layer 2 · V4 investigation contract
 
-## 1. Objective
-Build an autonomous, read-only ReAct Agent using LangGraph that investigates high-signal events, gathers context via tools, and outputs a structured verdict.
+The LangGraph loop plans a read-only action, records an observation and validates any proposal. The planner can pick the order of four tools. Early final answers are deferred until catalog and baseline have been attempted. A failed observation is never successful evidence. All system-forced actions appear in the trace.
 
-## 2. Context
-The Agent iteratively reasons (Thought → Action → Observation) to build context, acting like a Tier-1 SOC analyst.
+The model sees a limited event view and per-investigation observation IDs. E0 identifies the event. The model has no numeric score and the graph cannot finish from score thresholds alone. The code retains a heuristic risk index in [0,1] and the legacy confidence alias. The value is not a probability. The proposal requires both hypotheses, supporting and contradicting IDs, missing evidence, uncertainty, verdict and a short justification. See src/layer2/state.py for the Pydantic contract. Private model deliberation is not requested.
 
-## 3. Data
-- **Input:** Normalized events from Layer 1.
-- **Tools:** SQLite, `psutil`, GTFOBins catalogs, Wazuh Indexer.
-- **LLM Providers:** Groq, Google Gemini.
+The gate can accept or abstain. It checks ID membership, overlapping lists, required tools, unsuccessful lookups, a meaningful cited observation, opposing support, high uncertainty, missing evidence, truncation and severe risk conflicts. These checks cannot prove semantic entailment. Disagreement or missing support yields investigate. A repeated action, ten steps, two invalid replies or a soft 120-second limit cannot synthesize a binary verdict. In-flight synchronous calls can finish after the budget. A provider failure yields error with a null score. Only read-only tools are registered.
 
-## 4. Requirements
-- **LangGraph State Machine:** `thought_node`, `action_node`, `observation_node`, `evaluate_node`.
-- **Pydantic Output:** Must use `llm.with_structured_output()` to guarantee JSON schema.
-- **Skill Loading:** Must dynamically load rules from `skills/lotl-investigation/SKILL.md`.
-- **Tools:** `check_gtfobins`, `get_user_baseline`, `get_process_tree`, `query_wazuh_logs`.
-- **LLM Fallback Chain:** Seamlessly try the next model if one fails.
-
-## 5. Edge Cases
-- **Infinite Loops:** Force final answer at `iteration >= 10`.
-- **The GTFOBins Trap:** The Skill file handles the Dual-Use rule.
-
-## 6. Constraints
-- **Strictly Read-Only:** Agent cannot execute actions.
-- **Deterministic Tools:** Use `rapidfuzz`.
-
-## 7. Done When
-- 22 tests passing.
-- `python -m src.layer2.agent tests/fixtures/mock_event.json` outputs `verdict: malicious`.
-- F1-Score ≥ 85%.
+Cases enter SQLite through the webhook. Direct CLI and offline comparisons do not write production verdicts. The V3 loop under scripts/reference is an evaluation baseline using shared tools. It has no production routing. Accuracy targets require separate live measurements on held-out data.

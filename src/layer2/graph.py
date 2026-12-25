@@ -1,201 +1,281 @@
+"""Plan, observe and validate. The heuristic score never chooses or stops a V4 investigation."""
+
 import json
-import re
+import logging
+import time
+from functools import lru_cache
 from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
+from pydantic import ValidationError
 
+from src.common.privacy import mask, scrub
 from .llm import get_llm
-from .prompts import SYSTEM_PROMPT
-from .state import AgentState
+from .prompts import SYSTEM_PROMPT, CORRECTION
+from .scoring import (
+    REQUIRED_TOOLS,
+    compute_confidence,
+    flags_from_gtfobins,
+    flags_from_baseline,
+    flags_from_process_tree,
+    resolve_verdict,
+)
+from .state import AgentState, Decision
 from .tools.baseline import get_user_baseline
 from .tools.gtfobins import check_gtfobins
 from .tools.process_tree import get_process_tree
 from .tools.wazuh_logs import query_wazuh_logs
 
-llm: Any = None
+log = logging.getLogger("lotl_aria.layer2")
 
 
-def _event_value(event: dict, *keys: str) -> Any:
-	for key in keys:
-		if key in event:
-			return event[key]
-	return None
+@lru_cache(maxsize=1)
+def _client() -> Any:
+    return get_llm()
+
+
+def _render_state(state: AgentState) -> str:
+    """Allowlist the event view; never send raw logs, usernames, host names or numeric risk."""
+    e = state["event"]
+    cmd = mask(str(e.get("command_clean") or e.get("command") or ""))
+    view = {
+        "untrusted_command": f"<untrusted_command>{cmd[:1600]}</untrusted_command>",
+        "truncated": bool(e.get("truncated") or len(cmd) > 1600),
+        "source": e.get("source"),
+        "privileged": str(e.get("user")) in ("0", "root"),
+        "process_available": bool(e.get("process")),
+    }
+    return json.dumps(
+        {
+            "event": view,
+            "observations": state["observations"],
+            "failed_tools": state["tool_failures"],
+            "remaining_steps": state["max_iterations"] - state["iteration"],
+        },
+        ensure_ascii=False,
+    )
 
 
 def _model_text(response: Any) -> str:
-	content = getattr(response, "content", response)
-	if isinstance(content, str) and not content:
-		additional_kwargs = getattr(response, "additional_kwargs", {})
-		if isinstance(additional_kwargs, dict):
-			reasoning_content = additional_kwargs.get("reasoning_content")
-			if reasoning_content:
-				content = str(reasoning_content)
-	if isinstance(content, list):
-		if not content:
-			return ""
-		first_block = content[0]
-		if isinstance(first_block, dict):
-			return str(first_block.get("text", ""))
-		return str(first_block)
-	return str(content)
+    content = getattr(response, "content", response)
+    if isinstance(content, list):
+        return "".join(str(b.get("text", "")) if isinstance(b, dict) else str(b) for b in content)
+    return str(content)
 
 
-def _extract_json_object(text: str) -> str:
-	"""Extract a JSON object from model output, ignoring surrounding text."""
-	match = re.search(r"\{.*\}", text, re.DOTALL)
-	if match is None:
-		raise json.JSONDecodeError("No JSON object found", text, 0)
-	return match.group(0)
+def _stop(reason: str, message: str, verdict: str = "investigate") -> dict[str, Any]:
+    return {"stopped": True, "verdict": verdict, "reasoning": message, "stop_reason": reason}
 
 
-def thought_node(state: AgentState) -> dict[str, Any]:
-	"""Ask Gemini for the next ReAct thought and action."""
-	global llm
-	if llm is None:
-		llm = get_llm()
-	response = llm.invoke(
-		[
-			SystemMessage(content=SYSTEM_PROMPT),
-			HumanMessage(content=json.dumps(dict(state), default=str)),
-		]
-	)
-	raw_text = _model_text(response)
-	print(f"RAW LLM OUTPUT: {response}")
-	try:
-		decision = json.loads(_extract_json_object(raw_text))
-		if not isinstance(decision, dict):
-			raise TypeError("LLM response must be a JSON object")
-		action_input = decision.get("action_input", {})
-		if not isinstance(action_input, dict):
-			action_input = {}
-		action = str(decision.get("action", "final_answer"))
-		if action == "final_answer":
-			action_input = {
-				**action_input,
-				"verdict": decision.get("verdict", action_input.get("verdict")),
-				"confidence": decision.get("confidence", action_input.get("confidence")),
-				"reasoning": decision.get("reasoning", action_input.get("reasoning")),
-			}
-		return {
-			"thought": str(decision.get("thought", "")),
-			"action": action,
-			"action_input": action_input,
-			"proposed_action": action,
-			"iteration": state["iteration"] + 1,
-		}
-	except (TypeError, ValueError, json.JSONDecodeError) as error:
-		return {
-			"thought": f"Unable to parse the model response: {error}",
-			"action": "final_answer",
-			"action_input": {},
-			"proposed_action": "final_answer",
-			"final_answer": "Investigation stopped because the model returned invalid JSON.",
-			"stopped": True,
-			"iteration": state["iteration"] + 1,
-		}
+def thought_node(state: AgentState, config: RunnableConfig) -> dict[str, Any]:
+    """The model plans inside a read-only action schema. No model-internal rationale is stored."""
+    step = state["iteration"] + 1
+    log.info("plan step=%s", step)
+    messages = [SystemMessage(content=SYSTEM_PROMPT), HumanMessage(content=_render_state(state))]
+    calls = state["model_calls"]
+
+    def finish(reason: str, message: str, verdict: str = "investigate") -> dict[str, Any]:
+        return dict(_stop(reason, message, verdict), iteration=step, model_calls=calls)
+
+    for _ in range(2):
+        if time.monotonic() - state["started"] >= state["budget"]:
+            return finish("time_limit", "Investigation time budget reached.")
+        try:
+            model = config.get("configurable", {}).get("model") or _client()
+            calls += 1
+            reply = model.invoke(messages)
+        except Exception as exc:
+            log.warning("provider unavailable (%s)", type(exc).__name__)
+            return finish("provider_error", "Model unavailable.", "error")
+        if time.monotonic() - state["started"] >= state["budget"]:
+            return finish("time_limit", "Model reply arrived after the investigation budget.")
+        try:
+            decision = Decision.model_validate_json(_model_text(reply))
+            break
+        except ValidationError:
+            messages.append(HumanMessage(content=CORRECTION))
+    else:
+        return finish("invalid_response", "No valid structured response after two attempts.")
+    action, args = decision.action, scrub(decision.action_input)
+    missing = [t for t in REQUIRED_TOOLS if t not in state["tool_attempts"]]
+    repeated = any(x["action"] == action and x["args"] == args for x in state["history"])
+    forced = bool(missing and (action == "final_answer" or repeated))
+    if forced:
+        action, args = missing[0], {}
+    elif repeated:
+        return finish("repeated_tool", "Repeated tool request; analyst review needed.")
+    return {
+        "iteration": step,
+        "model_calls": calls,
+        "action": action,
+        "action_input": args,
+        "history": [*state["history"], {"action": action, "args": args, "forced": forced}],
+    }
+
+
+def _run_tool(action: str, args: dict, e: dict) -> tuple[dict, set]:
+    """Only allowlisted tools run. Their identities, user and host always come from the event."""
+    command = str(e.get("command_clean") or e.get("command") or "")
+    binary = str(e.get("binary") or (command.split() or [""])[0])
+    if action == "check_gtfobins":
+        result = check_gtfobins(binary, command)
+        if not isinstance(result.get("binary_in_gtfobins"), bool) or not command:
+            raise ValueError("invalid catalog response or missing command")
+        if result["binary_in_gtfobins"] and (
+            result.get("known_payload_match") not in ("exact", "partial", "none")
+            or not isinstance(result.get("suspicious_args"), list)
+        ):
+            raise ValueError("incomplete catalog response")
+        flags = flags_from_gtfobins(result, command, e.get("severity_reasons", []))
+        return {k: v for k, v in result.items() if k != "risk_contribution"}, flags
+    if action == "get_user_baseline":
+        result = get_user_baseline(
+            str(e.get("user") or e.get("username") or "unknown"),
+            binary,
+            exclude_event_id=e.get("event_id"),
+            host=e.get("host"),
+            command=command,
+        )
+        if (
+            type(result.get("total_commands")) is not int
+            or type(result.get("binary_executions")) is not int
+            or not 0 <= result["binary_executions"] <= result["total_commands"]
+            or not isinstance(result.get("is_anomaly"), bool)
+        ):
+            raise ValueError("invalid baseline")
+        flags = flags_from_baseline(result)
+        if not result["total_commands"]:
+            result["is_anomaly"] = None
+        return {k: v for k, v in result.items() if k != "username"}, flags
+    if action == "get_process_tree":
+        result = get_process_tree(e.get("process"), e.get("host"))
+        return {
+            "source": result["source"],
+            "web_server_parent": result["web_server_parent"],
+            "parents": [str(p.get("comm") or "?")[:60] for p in result["chain"]],
+        }, flags_from_process_tree(result)
+    if action == "query_wazuh_logs":
+        result = query_wazuh_logs(
+            args["query"],
+            exclude_event_id=e.get("event_id"),
+            host=e.get("host"),
+            source_id=e.get("source_id"),
+        )
+        return {
+            "source": result["source"],
+            "match_count": len(result["matches"]),
+            "summaries": [
+                mask(str(x.get("data.command") or x.get("command_clean") or x.get("rule.description") or ""))[
+                    :180
+                ]
+                for x in result["matches"][:5]
+            ],
+        }, set()
+    raise ValueError("Unsupported tool")
 
 
 def action_node(state: AgentState) -> dict[str, Any]:
-	"""Execute one supported read-only investigation tool."""
-	action = state["action"]
-	if action == "final_answer":
-		action_input = state["action_input"]
-		verdict = str(action_input.get("verdict", "investigate")).lower()
-		if verdict not in ("malicious", "benign", "investigate"):
-			verdict = "investigate"
-		try:
-			confidence = float(action_input.get("confidence", state["confidence"]))
-		except (TypeError, ValueError):
-			confidence = state["confidence"]
-		confidence = min(1.0, max(0.0, confidence))
-		reasoning_value = action_input.get("reasoning") or state["thought"]
-		reasoning = str(reasoning_value)
-		return {
-			"verdict": verdict,
-			"confidence": confidence,
-			"reasoning": reasoning,
-			"final_answer": reasoning,
-			"stopped": True,
-		}
-	action_input = state["action_input"]
-	if action == "check_gtfobins":
-		binary = action_input.get("binary") or _event_value(state["event"], "binary")
-		command = action_input.get("command") or _event_value(state["event"], "command_clean", "command") or ""
-		if binary is None:
-			binary = str(command).split(maxsplit=1)[0] if command else ""
-		result = check_gtfobins(str(binary), str(command))
-		if not command:
-			result = {**check_gtfobins(str(binary)), **result}
-		evidence_marker = "gtfobins:true"
-		if not command and result.get("binary_in_gtfobins") is True:
-			confidence_delta = 0.25
-		else:
-			confidence_delta = float(result.get("risk_contribution", 0.0))
-	elif action == "get_user_baseline":
-		value = action_input.get("username")
-		if value is None:
-			value = _event_value(state["event"], "user", "username") or ""
-		binary = action_input.get("binary")
-		if binary is None:
-			binary = _event_value(state["event"], "binary") or ""
-		result = get_user_baseline(str(value), str(binary))
-		evidence_marker = "baseline:anomaly"
-		confidence_delta = 0.15 if result.get("is_anomaly") is True else 0.0
-	elif action == "get_process_tree":
-		value = action_input.get("command")
-		if value is None:
-			value = _event_value(state["event"], "command_clean", "command") or ""
-		pid = action_input.get("pid")
-		if pid is None:
-			pid = _event_value(state["event"], "pid", "process_id")
-		result = get_process_tree(str(value), int(pid) if pid is not None else None)
-		evidence_marker = "parent:suspicious"
-		confidence_delta = 0.15 if result.get("is_suspicious_parent") is True else 0.0
-	elif action == "query_wazuh_logs":
-		value = action_input.get("query")
-		if value is None:
-			value = _event_value(state["event"], "command_clean", "command") or ""
-		result = query_wazuh_logs(str(value))
-		evidence_marker = "wazuh_logs:match"
-		confidence_delta = 0.0
-	else:
-		return {
-			"observation": {"error": f"Unknown read-only tool: {action}"},
-			"evidence": state["evidence"] + [f"unknown_tool:{action}"],
-		}
-	updates: dict[str, Any] = {"observation": result}
-	evidence = list(state["evidence"])
-	if confidence_delta and evidence_marker not in evidence:
-		updates["confidence"] = min(1.0, state["confidence"] + confidence_delta)
-		evidence.append(evidence_marker)
+    """Record each attempt separately. Failures never receive evidence IDs."""
+    action = state["action"]
+    log.info("action step=%d action=%s", state["iteration"], action)
+    if action == "final_answer":
+        proposal = state["action_input"]
+        return {"proposal": proposal, "proposed_verdict": proposal["verdict"]}
+    attempts = [*state["tool_attempts"], action]
+    try:
+        result, flags = _run_tool(action, state["action_input"], state["event"])
+    except Exception as exc:
+        log.warning("tool failed: %s (%s)", action, type(exc).__name__)
+        return {"tool_attempts": attempts, "tool_failures": [*state["tool_failures"], action]}
+    evidence = list(dict.fromkeys([*state["evidence"], *sorted(flags)]))
+    obs = dict(state["observations"])
+    obs[f"E{len(obs)}"] = {"tool": action, "result": scrub(result), "flags": sorted(flags)}
+    return {
+        "observations": obs,
+        "evidence": evidence,
+        "confidence": compute_confidence(evidence),
+        "tool_attempts": attempts,
+        "tools_called": [*state["tools_called"], action],
+    }
 
-	parent = str(_event_value(state["event"], "parent_process", "parent") or "").lower()
-	if any(server in parent for server in ("httpd", "apache", "nginx", "iis", "gunicorn", "uwsgi")) and "parent:web_server" not in evidence:
-		updates["confidence"] = min(1.0, updates.get("confidence", state["confidence"]) + 0.15)
-		evidence.append("parent:web_server")
 
-	daily = _event_value(state["event"], "runs_daily", "command_runs_daily", "daily")
-	if daily is True and "daily:true" not in evidence:
-		updates["confidence"] = max(0.0, updates.get("confidence", state["confidence"]) - 0.25)
-		evidence.append("daily:true")
-	updates["evidence"] = evidence
-	return updates
+def informative(record: dict) -> bool:
+    """Reject citing an empty history, unavailable process or empty search as positive evidence."""
+    tool = record["tool"]
+    result = record.get("result", {})
+    return bool(
+        (tool == "check_gtfobins" and result.get("binary_in_gtfobins"))
+        or result.get("total_commands")
+        or result.get("parents")
+        or result.get("match_count")
+    )
+
+
+def validate_proposal(state: AgentState) -> list[str]:
+    proposal = state["proposal"]
+    verdict = proposal["verdict"]
+    supporting = set(proposal["supporting_evidence"])
+    contrary = set(proposal["contradicting_evidence"])
+    obs = state["observations"]
+    issues = []
+    if not set(REQUIRED_TOOLS).issubset(state["tools_called"]):
+        issues.append("required_tool_failed")
+    if (supporting | contrary) - obs.keys():
+        issues.append("unknown_evidence")
+    if supporting & contrary:
+        issues.append("overlapping_evidence")
+    if verdict != "investigate":
+        usable = [obs[k] for k in supporting & obs.keys() if informative(obs[k])]
+        if not usable:
+            issues.append("missing_tool_evidence")
+        else:
+            # A real ID can still be misused. A contrary flag alone cannot support clearance
+            # or accusation. Independent contextual observations can still resolve ambiguity.
+            ordinary = {"benign_args", "baseline_routine"}
+
+            def opposed(record: dict) -> bool:
+                flags = set(record["flags"])
+                if verdict == "malicious":
+                    return bool(flags and flags.issubset(ordinary))
+                return bool(flags - ordinary or record["result"].get("suspicious_args"))
+
+            if all(opposed(record) for record in usable):
+                issues.append("opposed_support")
+        if proposal["uncertainty"] == "high":
+            issues.append("high_uncertainty")
+        if proposal["missing_evidence"]:
+            issues.append("missing_evidence")
+        if state["tool_failures"]:
+            issues.append("failed_observation")
+        if resolve_verdict(verdict, state["confidence"], state["evidence"]) != verdict:
+            issues.append("risk_conflict")
+        event = state["event"]
+        if (
+            event.get("truncated")
+            or len(str(event.get("command_clean") or event.get("command") or "")) > 1600
+        ):
+            issues.append("truncated_command")
+    return issues
 
 
 def evaluate_node(state: AgentState) -> dict[str, Any]:
-	"""Mark the investigation complete when a stopping condition is met."""
-	iteration = state["iteration"]
-	confidence = state["confidence"]
-	print(f"Iteration {iteration}: Confidence = {confidence}")
-	stopped = state["stopped"] or state["confidence"] >= 0.8 or state["confidence"] <= 0.2
-	if iteration >= 10 or iteration >= state["max_iterations"]:
-		stopped = True
-	return {"stopped": stopped}
-
-
-def route_after_evaluate(state: AgentState) -> str:
-	return END if state["stopped"] else "thought"
+    """A validation gate can abstain, never replace a proposal with the opposite class."""
+    log.info("validate step=%s", state["iteration"])
+    if state["proposal"]:
+        issues = validate_proposal(state)
+        if issues:
+            return dict(_stop("review", "Review required: " + ", ".join(issues)), validation_issues=issues)
+        verdict = state["proposal"]["verdict"]
+        return _stop(
+            "abstained" if verdict == "investigate" else "validated",
+            state["proposal"]["justification"],
+            verdict,
+        )
+    if state["iteration"] >= state["max_iterations"]:
+        return _stop("iteration_limit", "No final decision within the step budget.")
+    return {"stopped": False}
 
 
 workflow = StateGraph(AgentState)
@@ -203,7 +283,7 @@ workflow.add_node("thought", thought_node)
 workflow.add_node("action", action_node)
 workflow.add_node("evaluate", evaluate_node)
 workflow.add_edge(START, "thought")
-workflow.add_edge("thought", "action")
+workflow.add_conditional_edges("thought", lambda s: END if s["stopped"] else "action", [END, "action"])
 workflow.add_edge("action", "evaluate")
-workflow.add_conditional_edges("evaluate", route_after_evaluate, {"thought": "thought", END: END})
+workflow.add_conditional_edges("evaluate", lambda s: END if s["stopped"] else "thought", [END, "thought"])
 graph = workflow.compile()

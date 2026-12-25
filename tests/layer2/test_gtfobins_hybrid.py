@@ -8,8 +8,15 @@ def test_exact_payload_match() -> None:
     assert result["risk_contribution"] == 0.25
 
 
-def test_partial_payload_match() -> None:
+def test_close_but_not_exact_command_is_scored_by_its_arguments() -> None:
     result = check_gtfobins("find", r"sudo find /tmp -exec /bin/bash \;")
+
+    assert result["known_payload_match"] == "none"
+    assert result["risk_contribution"] == 0.10
+
+
+def test_partial_payload_match() -> None:
+    result = check_gtfobins("find", r"sudo find /x -exec /bin/sh \;")  # over 90 percent similar, with -exec
 
     assert result["known_payload_match"] == "partial"
     assert result["risk_contribution"] == 0.15
