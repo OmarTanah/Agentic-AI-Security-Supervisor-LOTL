@@ -178,11 +178,17 @@ def main() -> None:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        default=DATASET_PATH,
+        help="Path to the JSON dataset file (default: tests/fixtures/evaluation_dataset.json)",
+    )
     parser.add_argument("--limit", type=int, help="Evaluate a seeded stratified sample")
     parser.add_argument("--delay", type=float, default=0.0, help="Seconds between cases (default: 0)")
     parser.add_argument("--runs", type=int, default=1, help="Number of repetitions (default: 1)")
     args = parser.parse_args()
-    evaluate(limit=args.limit, delay=args.delay, runs=args.runs)
+    evaluate(dataset_path=args.dataset, limit=args.limit, delay=args.delay, runs=args.runs)
 
 
 if __name__ == "__main__":
