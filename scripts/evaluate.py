@@ -119,7 +119,16 @@ def _run_once(entries: list[dict[str, str]], run_number: int, delay: float) -> l
     for index, entry in enumerate(entries, start=1):
         # A raw alert only: no severity or label is passed, the normalizer computes everything.
         event = normalize(_build_alert(entry, f"eval-{run_number}-{index}"))
-        verdict = str(run_agent(event).get("verdict", "error")) if event is not None else "error"
+
+        result = run_agent(event) if event is not None else {}
+        verdict = str(result.get("verdict", "error"))
+
+        print("Stop reason:", result.get("stop_reason"))
+        print("Risk score:", result.get("risk_score"))
+        print("Proposed verdict:", result.get("proposed_verdict"))
+        print("Validation issues:", result.get("validation_issues"))
+        print("Tool failures:", result.get("tool_failures"))
+        
         results.append((entry["ground_truth"], verdict))
         status = "Correct" if verdict == entry["ground_truth"] else "Incorrect"
         print(
