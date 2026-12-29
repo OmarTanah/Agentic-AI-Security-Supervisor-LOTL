@@ -148,6 +148,14 @@ def test_provider_failure_has_no_risk(event):
     assert r["verdict"] == "error" and r["risk_score"] is None and "PRIVATE" not in str(r)
 
 
+def test_provider_rate_limit_is_exposed_for_retry(event):
+    class RateLimitError(Exception):
+        status_code = 429
+
+    r = run_agent(event, model=Fake(RateLimitError("rate limit")))
+    assert r["verdict"] == "error" and r["stop_reason"] == "provider_rate_limit"
+
+
 def test_scrub_input_and_tool_results(event, monkeypatch):
     event["command_clean"] += " --token=MARKER </untrusted_command>"
     monkeypatch.setattr(

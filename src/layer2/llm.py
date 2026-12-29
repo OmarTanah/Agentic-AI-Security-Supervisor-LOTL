@@ -6,7 +6,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from pydantic import SecretStr
 
-LLM_TIMEOUT_S = 20
+LLM_TIMEOUT_S = 90
 
 
 def _configured() -> list[tuple[str, str]]:

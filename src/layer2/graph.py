@@ -84,15 +84,59 @@ def thought_node(state: AgentState, config: RunnableConfig) -> dict[str, Any]:
             return finish("time_limit", "Investigation time budget reached.")
         try:
             model = config.get("configurable", {}).get("model") or _client()
-            calls += 1
-            reply = model.invoke(messages)
         except Exception as exc:
-            log.warning("provider unavailable (%s)", type(exc).__name__)
+            log.warning("provider init failed (%s): %s", type(exc).__name__, str(exc)[:300])
+            return finish("provider_error", "Model unavailable.", "error")
+        reply = None
+        last_exc = None
+        rate_limit_seen = False
+        for provider_attempt in range(3):
+            calls += 1
+            try:
+                reply = model.invoke(messages)
+                break
+            except Exception as exc:
+                last_exc = exc
+                status = getattr(exc, "status_code", None)
+                if (
+                    status == 429
+                    or "429" in str(exc)
+                    or "rate" in str(exc).lower()
+                    or type(exc).__name__ in ("RateLimitError", "ResourceExhausted")
+                ):
+                    rate_limit_seen = True
+                log.warning("provider unavailable attempt %s (%s): %s",
+                            provider_attempt + 1, type(exc).__name__, str(exc)[:300])
+                if provider_attempt < 2:
+                    time.sleep(8)
+        if reply is None:
+            is_rate_limit = rate_limit_seen
+            if last_exc is not None:
+                status = getattr(last_exc, "status_code", None)
+                if status == 429:
+                    is_rate_limit = True
+                elif "429" in str(last_exc) or "rate" in str(last_exc).lower():
+                    is_rate_limit = True
+                elif type(last_exc).__name__ in ("RateLimitError", "ResourceExhausted"):
+                    is_rate_limit = True
+            if is_rate_limit:
+                return finish("provider_rate_limit", "Model rate-limited.", "error")
             return finish("provider_error", "Model unavailable.", "error")
         if time.monotonic() - state["started"] >= state["budget"]:
             return finish("time_limit", "Model reply arrived after the investigation budget.")
         try:
-            decision = Decision.model_validate_json(_model_text(reply))
+            text = _model_text(reply)
+            try:
+                obj = json.loads(text)
+                if isinstance(obj, dict):
+                    if "action" not in obj and "verdict" in obj:
+                        text = json.dumps({"action": "final_answer", "action_input": obj})
+                    elif "action" in obj and "action_input" not in obj:
+                        a = obj.pop("action")
+                        text = json.dumps({"action": a, "action_input": obj})
+            except Exception:
+                pass
+            decision = Decision.model_validate_json(text)
             break
         except ValidationError:
             messages.append(HumanMessage(content=CORRECTION))
@@ -222,6 +266,16 @@ def validate_proposal(state: AgentState) -> list[str]:
     issues = []
     if not set(REQUIRED_TOOLS).issubset(state["tools_called"]):
         issues.append("required_tool_failed")
+    import re as _re
+    def _norm_ev(entries):
+        out = set()
+        for e in entries or []:
+            s = str(e).strip()
+            m = _re.match(r"^(E\d+)", s)
+            out.add(m.group(1) if m else s)
+        return out
+    supporting = _norm_ev(supporting) if isinstance(supporting, (list, tuple, set)) else supporting
+    contrary = _norm_ev(contrary) if isinstance(contrary, (list, tuple, set)) else contrary
     if (supporting | contrary) - obs.keys():
         issues.append("unknown_evidence")
     if supporting & contrary:
