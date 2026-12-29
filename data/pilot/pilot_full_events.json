@@ -1,0 +1,952 @@
+[
+  {
+    "event_id": "7384f7ae56fe80d2",
+    "source_id": "7384f7ae56fe80d2",
+    "dedup_key": "b82aa28075fea5205797207a1ab481d210fbb6f7f444362b63566206d231e517",
+    "timestamp": 1796222932.51,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /etc/issue /home/olaolus/a_bf4d4c.txt; gzip -f /home/olaolus/a_bf4d4c.txt; gunzip -f /home/olaolus/a_bf4d4c.txt.gz; r",
+    "command_clean": "bash -c cp /etc/issue /home/olaolus/a_bf4d4c.txt; gzip -f /home/olaolus/a_bf4d4c.txt; gunzip -f /home/olaolus/a_bf4d4c.txt.gz; r",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2672",
+    "process": {
+      "pid": 8512,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2672",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "d526fe616d2bda47",
+    "source_id": "d526fe616d2bda47",
+    "dedup_key": "f61b3400491875a574a3c4ab9e7257e04ece818aa9bfd7e99651dd06665d51a3",
+    "timestamp": 1796222936.671,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "command_clean": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2722",
+    "process": {
+      "pid": 8540,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2722",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "ca23c9693a4856b5",
+    "source_id": "ca23c9693a4856b5",
+    "dedup_key": "3e34a82722b810c8e1b58a1716cc81cd891c8d2ab06d163c102505497b233e5a",
+    "timestamp": 1796222938.725,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c printf '#!/bin/sh\\necho report bf4d4c\\n' > /home/olaolus/report_bf4d4c.sh; chmod 744 /home/olaolus/report_bf4d4c.sh; /ho",
+    "command_clean": "bash -c printf '#!/bin/sh\\necho report bf4d4c\\n' > /home/olaolus/report_bf4d4c.sh; chmod 744 /home/olaolus/report_bf4d4c.sh; /ho",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2736",
+    "process": {
+      "pid": 8550,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2736",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "90a1e0616c05e136",
+    "source_id": "90a1e0616c05e136",
+    "dedup_key": "19fb5a7c6b0e97763251dbdb811f33bf45c39ea1c5fb4867dde9309714536216",
+    "timestamp": 1796222940.778,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c curl -s file:///etc/issue -o /home/olaolus/dl_bf4d4c.txt; head -3 /home/olaolus/dl_bf4d4c.txt; rm -f /home/olaolus/dl_bf",
+    "command_clean": "bash -c curl -s file:///etc/issue -o /home/olaolus/dl_bf4d4c.txt; head -3 /home/olaolus/dl_bf4d4c.txt; rm -f /home/olaolus/dl_bf",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2751",
+    "process": {
+      "pid": 8561,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2751",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "29a43b491a01d4b8",
+    "source_id": "29a43b491a01d4b8",
+    "dedup_key": "9e613893bf9fedcc461ec88e5cbdfd75d58bf0b00ffde60e3818c5788ad72be9",
+    "timestamp": 1796222942.839,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c base64 /etc/issue; echo 'config backup bf4d4c' | base64",
+    "command_clean": "bash -c base64 /etc/issue; echo 'config backup bf4d4c' | base64",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2766",
+    "process": {
+      "pid": 8572,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2766",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "339a167c1076a3f6",
+    "source_id": "339a167c1076a3f6",
+    "dedup_key": "45d655841c74b5f78797bc41d60873ccf7ab5cdca2852e9847b12c49ac063283",
+    "timestamp": 1796222944.899,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c echo bm90ZSBiZjRkNGMK | base64 -d > /home/olaolus/dec_bf4d4c.txt; cat /home/olaolus/dec_bf4d4c.txt; rm -f /home/olaolus/",
+    "command_clean": "bash -c note bf4d4c > /home/olaolus/dec_bf4d4c.txt; cat /home/olaolus/dec_bf4d4c.txt; rm -f /home/olaolus/",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2781",
+    "process": {
+      "pid": 8587,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2781",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [
+      "base64"
+    ],
+    "deobf_passes": 1,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "medium",
+    "severity_reasons": [
+      "obfuscation:base64"
+    ],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "f9024c4b346a8212",
+    "source_id": "f9024c4b346a8212",
+    "dedup_key": "dbc7dd774580187fd118c7ab99b1f23dd11d4873aae534f8c47a9905e67a25b3",
+    "timestamp": 1796222963.427,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c echo 686f73746e616d65 | xxd -r -p | bash",
+    "command_clean": "bash -c hostname",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2931",
+    "process": {
+      "pid": 8696,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2931",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [
+      "hex_dump"
+    ],
+    "deobf_passes": 1,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "medium",
+    "severity_reasons": [
+      "obfuscation:hex_dump"
+    ],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "06c57b62b081db13",
+    "source_id": "06c57b62b081db13",
+    "dedup_key": "cd1a364d1813675ad55faf8fabb17dc8f7012224f2766e2eceddb026202978d3",
+    "timestamp": 1796222971.625,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c echo aG9zdG5hbWU= > /tmp/.ebf4d4c; base64 -d /tmp/.ebf4d4c > /tmp/.sbf4d4c.sh; sh /tmp/.sbf4d4c.sh; rm -f /tmp/.ebf4d4c ",
+    "command_clean": "bash -c echo aG9zdG5hbWU= > /tmp/.ebf4d4c; base64 -d /tmp/.ebf4d4c > /tmp/.sbf4d4c.sh; sh /tmp/.sbf4d4c.sh; rm -f /tmp/.ebf4d4c",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "2992",
+    "process": {
+      "pid": 8750,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "2992",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "1e15308d91d62e4e",
+    "source_id": "1e15308d91d62e4e",
+    "dedup_key": "693195bc6cac9810df9a2d3c9e908ebf101494f7db7151cc5f86e1af152f8b02",
+    "timestamp": 1796222973.673,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/src_bf4d4c; curl -s file:///tmp/src_bf4d4c -o /tmp/.ubf4d4c.sh; chmod +x /tmp/.ubf",
+    "command_clean": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/src_bf4d4c; curl -s file:///tmp/src_bf4d4c -o /tmp/.ubf4d4c.sh; chmod +x /tmp/.ubf",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3008",
+    "process": {
+      "pid": 8762,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3008",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "a81861e85cb3bb36",
+    "source_id": "a81861e85cb3bb36",
+    "dedup_key": "ae0d8eb42804d77299a73d20f224cf3ce3d5d4e61f6040b17a492b93740a9d1e",
+    "timestamp": 1796222977.837,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c python3 -c 'import os; os.system(\"hostname\")'",
+    "command_clean": "bash -c python3 -c 'import os; os.system(\"hostname\")'",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3041",
+    "process": {
+      "pid": 8787,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3041",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "medium",
+    "severity_reasons": [
+      "priv_esc_pattern"
+    ],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "31c1d64af3543cbf",
+    "source_id": "31c1d64af3543cbf",
+    "dedup_key": "340deddd6605ef4af8eabbac8adbc4a3289c40533fb61e358e7b46eac5e2c7ea",
+    "timestamp": 1796222981.979,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c echo '*/5 * * * * /tmp/.ubf4d4c.sh' > /tmp/.cbf4d4c; crontab /tmp/.cbf4d4c; crontab -l; crontab -r; rm -f /tmp/.cbf4d4c",
+    "command_clean": "bash -c echo '*/5 * * * * /tmp/.ubf4d4c.sh' > /tmp/.cbf4d4c; crontab /tmp/.cbf4d4c; crontab -l; crontab -r; rm -f /tmp/.cbf4d4c",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3071",
+    "process": {
+      "pid": 8809,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3071",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "24424b78770caf4a",
+    "source_id": "24424b78770caf4a",
+    "dedup_key": "7ac2acc639bff9624f6560e0e952904ac8df93d6e44dc85bde6ceeeeadb3fc84",
+    "timestamp": 1796222984.035,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c echo '/tmp/.ubf4d4c.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "command_clean": "bash -c echo '/tmp/.ubf4d4c.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3087",
+    "process": {
+      "pid": 8821,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3087",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "552b63a5d0bd2e44",
+    "source_id": "552b63a5d0bd2e44",
+    "dedup_key": "f2d59eee5f9832a1c9b6a0723352cce683c123ad634985f7c8f3b84a7c05369c",
+    "timestamp": 1796222986.089,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /bin/sh /tmp/.kworkerbf4d4c; /tmp/.kworkerbf4d4c -c 'hostname'; rm -f /tmp/.kworkerbf4d4c",
+    "command_clean": "bash -c cp /bin/sh /tmp/.kworkerbf4d4c; /tmp/.kworkerbf4d4c -c 'hostname'; rm -f /tmp/.kworkerbf4d4c",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3101",
+    "process": {
+      "pid": 8831,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3101",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "da360dae5bf00cc6",
+    "source_id": "da360dae5bf00cc6",
+    "dedup_key": "512f07a51375f74972605b0e536947ddbdaacc4ab894074ae9f3ad8e05f17c5a",
+    "timestamp": 1796222988.144,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; hostname",
+    "command_clean": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; hostname",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3117",
+    "process": {
+      "pid": 8843,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3117",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "16fca02d4c90e5c3",
+    "source_id": "16fca02d4c90e5c3",
+    "dedup_key": "fcd5e27cebc8a9d162fc64de214fc3bf41ae7c141eab841eb238f25fb0622935",
+    "timestamp": 1796222990.197,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rbf4d4c.sh; sh /tmp/.rbf4d4c.sh > /dev/null; ",
+    "command_clean": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rbf4d4c.sh; sh /tmp/.rbf4d4c.sh > /dev/null;",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3130",
+    "process": {
+      "pid": 8852,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3130",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "381fdcff96ccd0fd",
+    "source_id": "381fdcff96ccd0fd",
+    "dedup_key": "bb5be6838b3dca92af28233dd81ccebd09067966ca79e3b3e4b0e05770c10c31",
+    "timestamp": 1796222992.262,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/.xbf4d4c; chmod 777 /tmp/.xbf4d4c; /tmp/.xbf4d4c; rm -f /tmp/.xbf4d4c",
+    "command_clean": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/.xbf4d4c; chmod 777 /tmp/.xbf4d4c; /tmp/.xbf4d4c; rm -f /tmp/.xbf4d4c",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3150",
+    "process": {
+      "pid": 8868,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3150",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "malicious"
+  },
+  {
+    "event_id": "6e910669bbecf9e3",
+    "source_id": "6e910669bbecf9e3",
+    "dedup_key": "2a8ee618784bdc20022fdfc988b5e01aeed2be9acc40f8947f81ffcfa1a8ba4a",
+    "timestamp": 1796223017.161,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /etc/timezone /home/olaolus/a_18b7c0.txt; gzip -f /home/olaolus/a_18b7c0.txt; gunzip -f /home/olaolus/a_18b7c0.txt.gz",
+    "command_clean": "bash -c cp /etc/timezone /home/olaolus/a_18b7c0.txt; gzip -f /home/olaolus/a_18b7c0.txt; gunzip -f /home/olaolus/a_18b7c0.txt.gz",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "3368",
+    "process": {
+      "pid": 9044,
+      "ppid": 6761,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "3368",
+      "chain": [
+        {
+          "pid": 6761,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "b82c51b0f8caf0fd",
+    "source_id": "b82c51b0f8caf0fd",
+    "dedup_key": "aed5cd81833174b9ffc7111eb07eb751df6c1f6b97d5718635ac47c268c55177",
+    "timestamp": 1796224269.035,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /etc/shells /home/olaolus/a_abd932.txt; gzip -f /home/olaolus/a_abd932.txt; gunzip -f /home/olaolus/a_abd932.txt.gz; ",
+    "command_clean": "bash -c cp /etc/shells /home/olaolus/a_abd932.txt; gzip -f /home/olaolus/a_abd932.txt; gunzip -f /home/olaolus/a_abd932.txt.gz;",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "4606",
+    "process": {
+      "pid": 10056,
+      "ppid": 9892,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "4606",
+      "chain": [
+        {
+          "pid": 9892,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "ac37e45da0ed1dd8",
+    "source_id": "ac37e45da0ed1dd8",
+    "dedup_key": "982e4c00e4309c68556c6dc1db649c7e2c062ae9fed08a6b5fe454ef7b303fdd",
+    "timestamp": 1796224353.69,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /etc/fstab /home/olaolus/a_29b675.txt; gzip -f /home/olaolus/a_29b675.txt; gunzip -f /home/olaolus/a_29b675.txt.gz; r",
+    "command_clean": "bash -c cp /etc/fstab /home/olaolus/a_29b675.txt; gzip -f /home/olaolus/a_29b675.txt; gunzip -f /home/olaolus/a_29b675.txt.gz; r",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "5295",
+    "process": {
+      "pid": 10584,
+      "ppid": 9892,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "5295",
+      "chain": [
+        {
+          "pid": 9892,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  },
+  {
+    "event_id": "350bc1d0ce69d9fb",
+    "source_id": "350bc1d0ce69d9fb",
+    "dedup_key": "5a3b8dbf6b01c9751a9c4c7c88d739f9709a75c5398a115d84a6728015be4ce8",
+    "timestamp": 1796224438.399,
+    "host": "lotl-lab",
+    "agent_id": "pilot",
+    "user": "1000",
+    "user_id": "1000",
+    "effective_user": "1000",
+    "cwd": null,
+    "tty": null,
+    "source": "auditd",
+    "command_raw": "bash -c cp /etc/environment /home/olaolus/a_ef079c.txt; gzip -f /home/olaolus/a_ef079c.txt; gunzip -f /home/olaolus/a_ef079c.txt",
+    "command_clean": "bash -c cp /etc/environment /home/olaolus/a_ef079c.txt; gzip -f /home/olaolus/a_ef079c.txt; gunzip -f /home/olaolus/a_ef079c.txt",
+    "truncated": false,
+    "binary": "bash",
+    "audit_serial": "5978",
+    "process": {
+      "pid": 11113,
+      "ppid": 9892,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1000",
+      "auid": "1000",
+      "serial": "5978",
+      "chain": [
+        {
+          "pid": 9892,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    },
+    "obfuscation_flags": [],
+    "deobf_passes": 0,
+    "decoder": "pilot_builder",
+    "wazuh_rule_id": 1,
+    "severity": "low",
+    "severity_reasons": [],
+    "provenance": {
+      "command": "untrusted",
+      "metadata": "wazuh_decoded",
+      "injection_hints": []
+    },
+    "ground_truth": "benign"
+  }
+]

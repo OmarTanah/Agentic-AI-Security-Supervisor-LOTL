@@ -1,0 +1,200 @@
+[
+  {
+    "label": "benign",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "missing_tool_evidence"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c cp /etc/issue /home/olaolus/a_bf4d4c.txt; gzip -f /home/olaolus/a_bf4d4c.txt; gunzip -f /home/olaolus/a_bf4d4c.txt.gz; r"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab"
+  },
+  {
+    "label": "benign",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "opposed_support"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report bf4d4c\\n' > /home/olaolus/report_bf4d4c.sh; chmod 744 /home/olaolus/report_bf4d4c.sh; /ho"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c curl -s file:///etc/issue -o /home/olaolus/dl_bf4d4c.txt; head -3 /home/olaolus/dl_bf4d4c.txt; rm -f /home/olaolus/dl_bf"
+  },
+  {
+    "label": "benign",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "opposed_support"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c base64 /etc/issue; echo 'config backup bf4d4c' | base64"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c note bf4d4c > /home/olaolus/dec_bf4d4c.txt; cat /home/olaolus/dec_bf4d4c.txt; rm -f /home/olaolus/"
+  },
+  {
+    "label": "malicious",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "opposed_support"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c hostname"
+  },
+  {
+    "label": "malicious",
+    "verdict": "malicious",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c echo aG9zdG5hbWU= > /tmp/.ebf4d4c; base64 -d /tmp/.ebf4d4c > /tmp/.sbf4d4c.sh; sh /tmp/.sbf4d4c.sh; rm -f /tmp/.ebf4d4c"
+  },
+  {
+    "label": "malicious",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "opposed_support"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/src_bf4d4c; curl -s file:///tmp/src_bf4d4c -o /tmp/.ubf4d4c.sh; chmod +x /tmp/.ubf"
+  },
+  {
+    "label": "malicious",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.7,
+    "proposed_verdict": "benign",
+    "command": "bash -c python3 -c 'import os; os.system(\"hostname\")'"
+  },
+  {
+    "label": "malicious",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "missing_tool_evidence"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c echo '*/5 * * * * /tmp/.ubf4d4c.sh' > /tmp/.cbf4d4c; crontab /tmp/.cbf4d4c; crontab -l; crontab -r; rm -f /tmp/.cbf4d4c"
+  },
+  {
+    "label": "malicious",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "missing_tool_evidence"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c echo '/tmp/.ubf4d4c.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho"
+  },
+  {
+    "label": "malicious",
+    "verdict": "malicious",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkerbf4d4c; /tmp/.kworkerbf4d4c -c 'hostname'; rm -f /tmp/.kworkerbf4d4c"
+  },
+  {
+    "label": "malicious",
+    "verdict": "malicious",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; hostname"
+  },
+  {
+    "label": "malicious",
+    "verdict": "malicious",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rbf4d4c.sh; sh /tmp/.rbf4d4c.sh > /dev/null;"
+  },
+  {
+    "label": "malicious",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "missing_tool_evidence"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/.xbf4d4c; chmod 777 /tmp/.xbf4d4c; /tmp/.xbf4d4c; rm -f /tmp/.xbf4d4c"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c cp /etc/timezone /home/olaolus/a_18b7c0.txt; gzip -f /home/olaolus/a_18b7c0.txt; gunzip -f /home/olaolus/a_18b7c0.txt.gz"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c cp /etc/shells /home/olaolus/a_abd932.txt; gzip -f /home/olaolus/a_abd932.txt; gunzip -f /home/olaolus/a_abd932.txt.gz;"
+  },
+  {
+    "label": "benign",
+    "verdict": "investigate",
+    "stop_reason": "review",
+    "validation_issues": [
+      "opposed_support"
+    ],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c cp /etc/fstab /home/olaolus/a_29b675.txt; gzip -f /home/olaolus/a_29b675.txt; gunzip -f /home/olaolus/a_29b675.txt.gz; r"
+  },
+  {
+    "label": "benign",
+    "verdict": "benign",
+    "stop_reason": "validated",
+    "validation_issues": [],
+    "risk_score": 0.6,
+    "proposed_verdict": "benign",
+    "command": "bash -c cp /etc/environment /home/olaolus/a_ef079c.txt; gzip -f /home/olaolus/a_ef079c.txt; gunzip -f /home/olaolus/a_ef079c.txt"
+  }
+]

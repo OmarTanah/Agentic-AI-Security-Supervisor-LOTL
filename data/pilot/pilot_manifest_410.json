@@ -1,0 +1,3282 @@
+[
+  {
+    "ts": 1796222701.384,
+    "serial": "802",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 3); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r1.log",
+    "event_id": "a696e040e3f3976a"
+  },
+  {
+    "ts": 1796222703.434,
+    "serial": "819",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,3p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r1.log",
+    "event_id": "f45fe29531c1d947"
+  },
+  {
+    "ts": 1796222705.476,
+    "serial": "833",
+    "label": "benign",
+    "command": "bash -c head -3 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r1.log",
+    "event_id": "b1ba8eb81e9c23f4"
+  },
+  {
+    "ts": 1796222707.527,
+    "serial": "856",
+    "label": "malicious",
+    "command": "bash -c echo aWQ= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r1.log",
+    "event_id": "3e3dc41ffe421eec"
+  },
+  {
+    "ts": 1796222709.572,
+    "serial": "871",
+    "label": "malicious",
+    "command": "bash -c echo 6964 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r1.log",
+    "event_id": "c67da0b4f44e5884"
+  },
+  {
+    "ts": 1796222711.618,
+    "serial": "888",
+    "label": "malicious",
+    "command": "bash -c echo 'di' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r1.log",
+    "event_id": "1888d8de7cecbc8e"
+  },
+  {
+    "ts": 1796222713.664,
+    "serial": "903",
+    "label": "malicious",
+    "command": "bash -c printf '\\151\\144' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r1.log",
+    "event_id": "ffaf7dcbf1dd1f54"
+  },
+  {
+    "ts": 1796222715.708,
+    "serial": "917",
+    "label": "malicious",
+    "command": "bash -c echo aWQ= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r1.log",
+    "event_id": "34ba51df5ad14de3"
+  },
+  {
+    "ts": 1796222717.763,
+    "serial": "932",
+    "label": "malicious",
+    "command": "bash -c echo aWQ= > /tmp/.e13f16b; base64 -d /tmp/.e13f16b > /tmp/.s13f16b.sh; sh /tmp/.s13f16b.sh; rm -f /tmp/.e13f16b /tmp/.s1",
+    "source_file": "lotl_T1140_b64_file_exec_r1.log",
+    "event_id": "fd96f36534fcda80"
+  },
+  {
+    "ts": 1796222719.816,
+    "serial": "948",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid\\n' > /tmp/src_13f16b; curl -s file:///tmp/src_13f16b -o /tmp/.u13f16b.sh; chmod +x /tmp/.u13f16b.s",
+    "source_file": "lotl_T1105_curl_hidden_exec_r1.log",
+    "event_id": "cd96f85a9b8398ef"
+  },
+  {
+    "ts": 1796222721.87,
+    "serial": "965",
+    "label": "malicious",
+    "command": "bash -c printf 'id\\n' > /tmp/srcp_13f16b; python3 -c \"import urllib.request as u; open('/tmp/.p13f16b','wb').write(u.urlopen('fi",
+    "source_file": "lotl_T1105_python_download_exec_r1.log",
+    "event_id": "031f250048b6d5aa"
+  },
+  {
+    "ts": 1796222723.968,
+    "serial": "981",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"id\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r1.log",
+    "event_id": "b6e2c7c6020717dd"
+  },
+  {
+    "ts": 1796222726.034,
+    "serial": "996",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"id\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r1.log",
+    "event_id": "3a2b1362488e4dfc"
+  },
+  {
+    "ts": 1796222728.11,
+    "serial": "1011",
+    "label": "malicious",
+    "command": "bash -c echo '*/2 * * * * /tmp/.u13f16b.sh' > /tmp/.c13f16b; crontab /tmp/.c13f16b; crontab -l; crontab -r; rm -f /tmp/.c13f16b",
+    "source_file": "lotl_T1053.003_cron_install_r1.log",
+    "event_id": "0c34788ff7042a7a"
+  },
+  {
+    "ts": 1796222730.157,
+    "serial": "1028",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.u13f16b.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r1.log",
+    "event_id": "63e43f56c346efec"
+  },
+  {
+    "ts": 1796222732.209,
+    "serial": "1042",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworker13f16b; /tmp/.kworker13f16b -c 'id'; rm -f /tmp/.kworker13f16b",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r1.log",
+    "event_id": "835fa44a3611a2f4"
+  },
+  {
+    "ts": 1796222734.261,
+    "serial": "1058",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; id",
+    "source_file": "lotl_T1070.003_history_clear_r1.log",
+    "event_id": "d35fcb6b1e5c5b1a"
+  },
+  {
+    "ts": 1796222736.307,
+    "serial": "1071",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.r13f16b.sh; sh /tmp/.r13f16b.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r1.log",
+    "event_id": "85821df4202c38b7"
+  },
+  {
+    "ts": 1796222738.375,
+    "serial": "1091",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid\\n' > /tmp/.x13f16b; chmod 777 /tmp/.x13f16b; /tmp/.x13f16b; rm -f /tmp/.x13f16b",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r1.log",
+    "event_id": "716c51e2ecc2bdd4"
+  },
+  {
+    "ts": 1796222740.427,
+    "serial": "1107",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_13f16b; cp /bin/ls /tmp/.cache_13f16b/ls; /tmp/.cache_13f16b/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r1.log",
+    "event_id": "0d91bdf14baf8a41"
+  },
+  {
+    "ts": 1796222742.505,
+    "serial": "1134",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r2.log",
+    "event_id": "71431c569520dabc"
+  },
+  {
+    "ts": 1796222744.556,
+    "serial": "1149",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -12; ps -eo pid,comm,%cpu --sort=-%cpu | head -7",
+    "source_file": "benign_proc_monitor_r2.log",
+    "event_id": "46e232547bd28203"
+  },
+  {
+    "ts": 1796222746.826,
+    "serial": "1165",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -7",
+    "source_file": "benign_service_status_r2.log",
+    "event_id": "61dd890ead38e244"
+  },
+  {
+    "ts": 1796222748.882,
+    "serial": "1181",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -2; journalctl -p err -n 10 --no-pager",
+    "source_file": "benign_log_grep_r2.log",
+    "event_id": "9a273325d3c91dd7"
+  },
+  {
+    "ts": 1796222750.93,
+    "serial": "1196",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -2 2>/dev/null | head",
+    "source_file": "benign_find_logs_r2.log",
+    "event_id": "3d6f77be1896f071"
+  },
+  {
+    "ts": 1796222752.98,
+    "serial": "1210",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_9707d3.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_9707d3.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r2.log",
+    "event_id": "ca9ae84f40ab6172"
+  },
+  {
+    "ts": 1796222755.038,
+    "serial": "1227",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -4",
+    "source_file": "benign_pkg_policy_r2.log",
+    "event_id": "5c42ec2f653e00a8"
+  },
+  {
+    "ts": 1796222757.112,
+    "serial": "1257",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r2.log",
+    "event_id": "3074965821071a4c"
+  },
+  {
+    "ts": 1796222759.161,
+    "serial": "1272",
+    "label": "benign",
+    "command": "bash -c last -n 5; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r2.log",
+    "event_id": "ba46df7c997d798a"
+  },
+  {
+    "ts": 1796222761.214,
+    "serial": "1286",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/hostname; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r2.log",
+    "event_id": "800868e3934e2faa"
+  },
+  {
+    "ts": 1796222763.268,
+    "serial": "1302",
+    "label": "benign",
+    "command": "bash -c cp /etc/hostname /home/olaolus/a_9707d3.txt; gzip -f /home/olaolus/a_9707d3.txt; gunzip -f /home/olaolus/a_9707d3.txt.gz",
+    "source_file": "benign_archive_logs_r2.log",
+    "event_id": "039469cf789b79e2"
+  },
+  {
+    "ts": 1796222765.315,
+    "serial": "1322",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -5",
+    "source_file": "benign_uptime_report_r2.log",
+    "event_id": "0c64b9e820bc6374"
+  },
+  {
+    "ts": 1796222767.427,
+    "serial": "1352",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r2.log",
+    "event_id": "8f380832f2ae1cc6"
+  },
+  {
+    "ts": 1796222769.47,
+    "serial": "1366",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report 9707d3\\n' > /home/olaolus/report_9707d3.sh; chmod 750 /home/olaolus/report_9707d3.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r2.log",
+    "event_id": "c33b243024333888"
+  },
+  {
+    "ts": 1796222771.516,
+    "serial": "1381",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/hostname -o /home/olaolus/dl_9707d3.txt; head -3 /home/olaolus/dl_9707d3.txt; rm -f /home/olaolus/dl",
+    "source_file": "benign_hard_curl_download_r2.log",
+    "event_id": "eefc3f03ef0a47ee"
+  },
+  {
+    "ts": 1796222773.574,
+    "serial": "1396",
+    "label": "benign",
+    "command": "bash -c base64 /etc/hostname; echo 'config backup 9707d3' | base64",
+    "source_file": "benign_hard_base64_encode_r2.log",
+    "event_id": "98135ffd44079f1a"
+  },
+  {
+    "ts": 1796222775.633,
+    "serial": "1411",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSA5NzA3ZDMK | base64 -d > /home/olaolus/dec_9707d3.txt; cat /home/olaolus/dec_9707d3.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r2.log",
+    "event_id": "ab9c985f3f7fa52e"
+  },
+  {
+    "ts": 1796222777.684,
+    "serial": "1426",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(20)))'",
+    "source_file": "benign_hard_python_script_r2.log",
+    "event_id": "ad3efdcc5ca106b2"
+  },
+  {
+    "ts": 1796222779.773,
+    "serial": "1444",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r2.log",
+    "event_id": "434e1b895a5db3ac"
+  },
+  {
+    "ts": 1796222781.847,
+    "serial": "1461",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_9707d3.sh; sh /home/olaolus/check_9707d3.sh; rm -f /home/olaolus/check_97",
+    "source_file": "benign_hard_sh_script_r2.log",
+    "event_id": "b288367535744805"
+  },
+  {
+    "ts": 1796222783.893,
+    "serial": "1477",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_9707d3; echo data > /tmp/build_9707d3/out.txt; wc -l /tmp/build_9707d3/out.txt; rm -rf /tmp/build_97",
+    "source_file": "benign_hard_tmp_work_r2.log",
+    "event_id": "0f49d593169c7949"
+  },
+  {
+    "ts": 1796222785.938,
+    "serial": "1492",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 4); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r2.log",
+    "event_id": "8dc553ce3e7a937c"
+  },
+  {
+    "ts": 1796222787.99,
+    "serial": "1509",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,4p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r2.log",
+    "event_id": "7dbee9ef2c0eac4e"
+  },
+  {
+    "ts": 1796222790.032,
+    "serial": "1523",
+    "label": "benign",
+    "command": "bash -c head -4 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r2.log",
+    "event_id": "f9925bd64a9b328d"
+  },
+  {
+    "ts": 1796222792.083,
+    "serial": "1538",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1p | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r2.log",
+    "event_id": "c8177bec7c174cae"
+  },
+  {
+    "ts": 1796222794.129,
+    "serial": "1553",
+    "label": "malicious",
+    "command": "bash -c echo 77686f616d69 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r2.log",
+    "event_id": "e827ba36a332d648"
+  },
+  {
+    "ts": 1796222796.162,
+    "serial": "1570",
+    "label": "malicious",
+    "command": "bash -c echo 'imaohw' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r2.log",
+    "event_id": "dfbaae3fa9a13e1d"
+  },
+  {
+    "ts": 1796222798.21,
+    "serial": "1585",
+    "label": "malicious",
+    "command": "bash -c printf '\\167\\150\\157\\141\\155\\151' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r2.log",
+    "event_id": "3388f99295e560ca"
+  },
+  {
+    "ts": 1796222800.255,
+    "serial": "1599",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1p | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r2.log",
+    "event_id": "6dd0382e90ff80cd"
+  },
+  {
+    "ts": 1796222802.309,
+    "serial": "1614",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1p > /tmp/.e9707d3; base64 -d /tmp/.e9707d3 > /tmp/.s9707d3.sh; sh /tmp/.s9707d3.sh; rm -f /tmp/.e9707d3 /tmp",
+    "source_file": "lotl_T1140_b64_file_exec_r2.log",
+    "event_id": "99bd2044007b47c8"
+  },
+  {
+    "ts": 1796222804.359,
+    "serial": "1630",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nwhoami\\n' > /tmp/src_9707d3; curl -s file:///tmp/src_9707d3 -o /tmp/.u9707d3.sh; chmod +x /tmp/.u9707",
+    "source_file": "lotl_T1105_curl_hidden_exec_r2.log",
+    "event_id": "b9f4327aad0d4b4f"
+  },
+  {
+    "ts": 1796222806.42,
+    "serial": "1647",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\n' > /tmp/srcp_9707d3; python3 -c \"import urllib.request as u; open('/tmp/.p9707d3','wb').write(u.urlopen",
+    "source_file": "lotl_T1105_python_download_exec_r2.log",
+    "event_id": "25f3984afa9fb5d2"
+  },
+  {
+    "ts": 1796222808.522,
+    "serial": "1671",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"whoami\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r2.log",
+    "event_id": "3cce85052dc16b00"
+  },
+  {
+    "ts": 1796222810.585,
+    "serial": "1686",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"whoami\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r2.log",
+    "event_id": "ef6e706a73435074"
+  },
+  {
+    "ts": 1796222812.663,
+    "serial": "1701",
+    "label": "malicious",
+    "command": "bash -c echo '*/3 * * * * /tmp/.u9707d3.sh' > /tmp/.c9707d3; crontab /tmp/.c9707d3; crontab -l; crontab -r; rm -f /tmp/.c9707d3",
+    "source_file": "lotl_T1053.003_cron_install_r2.log",
+    "event_id": "ef4e766e6856f877"
+  },
+  {
+    "ts": 1796222814.708,
+    "serial": "1717",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.u9707d3.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r2.log",
+    "event_id": "760f1c3a48f145af"
+  },
+  {
+    "ts": 1796222816.753,
+    "serial": "1731",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworker9707d3; /tmp/.kworker9707d3 -c 'whoami'; rm -f /tmp/.kworker9707d3",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r2.log",
+    "event_id": "2c84916ae19dac79"
+  },
+  {
+    "ts": 1796222818.801,
+    "serial": "1747",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; whoami",
+    "source_file": "lotl_T1070.003_history_clear_r2.log",
+    "event_id": "de6cbbdbd6813fe2"
+  },
+  {
+    "ts": 1796222820.845,
+    "serial": "1760",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.r9707d3.sh; sh /tmp/.r9707d3.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r2.log",
+    "event_id": "055ebac2e159c87f"
+  },
+  {
+    "ts": 1796222822.914,
+    "serial": "1780",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nwhoami\\n' > /tmp/.x9707d3; chmod 777 /tmp/.x9707d3; /tmp/.x9707d3; rm -f /tmp/.x9707d3",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r2.log",
+    "event_id": "ea7483d401328568"
+  },
+  {
+    "ts": 1796222824.965,
+    "serial": "1796",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_9707d3; cp /bin/ls /tmp/.cache_9707d3/ls; /tmp/.cache_9707d3/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r2.log",
+    "event_id": "b3165af4ec5761fb"
+  },
+  {
+    "ts": 1796222827.056,
+    "serial": "1823",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r3.log",
+    "event_id": "a1de31fb7451408a"
+  },
+  {
+    "ts": 1796222829.116,
+    "serial": "1838",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -13; ps -eo pid,comm,%cpu --sort=-%cpu | head -8",
+    "source_file": "benign_proc_monitor_r3.log",
+    "event_id": "577c5ff2c9d261da"
+  },
+  {
+    "ts": 1796222831.378,
+    "serial": "1854",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -8",
+    "source_file": "benign_service_status_r3.log",
+    "event_id": "2bb8efae30eed252"
+  },
+  {
+    "ts": 1796222833.439,
+    "serial": "1870",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -3; journalctl -p err -n 15 --no-pager",
+    "source_file": "benign_log_grep_r3.log",
+    "event_id": "4e872605b9ece6d3"
+  },
+  {
+    "ts": 1796222835.498,
+    "serial": "1885",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -3 2>/dev/null | head",
+    "source_file": "benign_find_logs_r3.log",
+    "event_id": "f2f80068d22aac8d"
+  },
+  {
+    "ts": 1796222837.549,
+    "serial": "1899",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_ffcb01.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_ffcb01.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r3.log",
+    "event_id": "988648ac61cd808d"
+  },
+  {
+    "ts": 1796222839.602,
+    "serial": "1916",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -5",
+    "source_file": "benign_pkg_policy_r3.log",
+    "event_id": "26259b7f84bd3d28"
+  },
+  {
+    "ts": 1796222841.671,
+    "serial": "1938",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r3.log",
+    "event_id": "172a7319a5209de4"
+  },
+  {
+    "ts": 1796222843.722,
+    "serial": "1953",
+    "label": "benign",
+    "command": "bash -c last -n 6; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r3.log",
+    "event_id": "aedfbd319e77a5b6"
+  },
+  {
+    "ts": 1796222845.767,
+    "serial": "1967",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/hosts; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r3.log",
+    "event_id": "17d727b3e8dee200"
+  },
+  {
+    "ts": 1796222847.821,
+    "serial": "1983",
+    "label": "benign",
+    "command": "bash -c cp /etc/hosts /home/olaolus/a_ffcb01.txt; gzip -f /home/olaolus/a_ffcb01.txt; gunzip -f /home/olaolus/a_ffcb01.txt.gz; r",
+    "source_file": "benign_archive_logs_r3.log",
+    "event_id": "fd7f7d80c0fba8a2"
+  },
+  {
+    "ts": 1796222849.866,
+    "serial": "2003",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -6",
+    "source_file": "benign_uptime_report_r3.log",
+    "event_id": "2096f96fe34af65f"
+  },
+  {
+    "ts": 1796222851.984,
+    "serial": "2033",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r3.log",
+    "event_id": "680c1c699dce3dc8"
+  },
+  {
+    "ts": 1796222854.032,
+    "serial": "2047",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report ffcb01\\n' > /home/olaolus/report_ffcb01.sh; chmod 700 /home/olaolus/report_ffcb01.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r3.log",
+    "event_id": "3be349f760a863fa"
+  },
+  {
+    "ts": 1796222856.075,
+    "serial": "2062",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/hosts -o /home/olaolus/dl_ffcb01.txt; head -3 /home/olaolus/dl_ffcb01.txt; rm -f /home/olaolus/dl_ff",
+    "source_file": "benign_hard_curl_download_r3.log",
+    "event_id": "a141515f870250a7"
+  },
+  {
+    "ts": 1796222858.134,
+    "serial": "2085",
+    "label": "benign",
+    "command": "bash -c base64 /etc/hosts; echo 'config backup ffcb01' | base64",
+    "source_file": "benign_hard_base64_encode_r3.log",
+    "event_id": "d9726aea94fdc784"
+  },
+  {
+    "ts": 1796222860.194,
+    "serial": "2100",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSBmZmNiMDEK | base64 -d > /home/olaolus/dec_ffcb01.txt; cat /home/olaolus/dec_ffcb01.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r3.log",
+    "event_id": "dbf596d10d413d78"
+  },
+  {
+    "ts": 1796222862.247,
+    "serial": "2115",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(30)))'",
+    "source_file": "benign_hard_python_script_r3.log",
+    "event_id": "429c3ed57ce2f5b1"
+  },
+  {
+    "ts": 1796222864.336,
+    "serial": "2133",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r3.log",
+    "event_id": "258e1d4bb458afd5"
+  },
+  {
+    "ts": 1796222866.41,
+    "serial": "2150",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_ffcb01.sh; sh /home/olaolus/check_ffcb01.sh; rm -f /home/olaolus/check_ff",
+    "source_file": "benign_hard_sh_script_r3.log",
+    "event_id": "db8b4dfdd6459db8"
+  },
+  {
+    "ts": 1796222868.46,
+    "serial": "2166",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_ffcb01; echo data > /tmp/build_ffcb01/out.txt; wc -l /tmp/build_ffcb01/out.txt; rm -rf /tmp/build_ff",
+    "source_file": "benign_hard_tmp_work_r3.log",
+    "event_id": "4388d035be4d71e4"
+  },
+  {
+    "ts": 1796222870.515,
+    "serial": "2181",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 5); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r3.log",
+    "event_id": "7c79c811c1dfbbb8"
+  },
+  {
+    "ts": 1796222872.571,
+    "serial": "2198",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,5p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r3.log",
+    "event_id": "dd3a19718121c9c0"
+  },
+  {
+    "ts": 1796222874.62,
+    "serial": "2212",
+    "label": "benign",
+    "command": "bash -c head -5 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r3.log",
+    "event_id": "107e3fac909d42f7"
+  },
+  {
+    "ts": 1796222876.675,
+    "serial": "2227",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLWE= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r3.log",
+    "event_id": "c181a6388350d918"
+  },
+  {
+    "ts": 1796222878.725,
+    "serial": "2242",
+    "label": "malicious",
+    "command": "bash -c echo 756e616d65202d61 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r3.log",
+    "event_id": "b142dea3178887a2"
+  },
+  {
+    "ts": 1796222880.778,
+    "serial": "2259",
+    "label": "malicious",
+    "command": "bash -c echo 'a- emanu' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r3.log",
+    "event_id": "ddfb496b33229366"
+  },
+  {
+    "ts": 1796222882.823,
+    "serial": "2274",
+    "label": "malicious",
+    "command": "bash -c printf '\\165\\156\\141\\155\\145\\040\\055\\141' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r3.log",
+    "event_id": "c4b56eda805a1314"
+  },
+  {
+    "ts": 1796222884.873,
+    "serial": "2288",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLWE= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r3.log",
+    "event_id": "f823d6e9c75f1daa"
+  },
+  {
+    "ts": 1796222886.927,
+    "serial": "2303",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLWE= > /tmp/.effcb01; base64 -d /tmp/.effcb01 > /tmp/.sffcb01.sh; sh /tmp/.sffcb01.sh; rm -f /tmp/.effcb01 ",
+    "source_file": "lotl_T1140_b64_file_exec_r3.log",
+    "event_id": "4b2def18602270cf"
+  },
+  {
+    "ts": 1796222888.98,
+    "serial": "2319",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuname -a\\n' > /tmp/src_ffcb01; curl -s file:///tmp/src_ffcb01 -o /tmp/.uffcb01.sh; chmod +x /tmp/.uff",
+    "source_file": "lotl_T1105_curl_hidden_exec_r3.log",
+    "event_id": "8223def9ce519d54"
+  },
+  {
+    "ts": 1796222891.04,
+    "serial": "2336",
+    "label": "malicious",
+    "command": "bash -c printf 'uname -a\\n' > /tmp/srcp_ffcb01; python3 -c \"import urllib.request as u; open('/tmp/.pffcb01','wb').write(u.urlop",
+    "source_file": "lotl_T1105_python_download_exec_r3.log",
+    "event_id": "18a68af8543d7d0c"
+  },
+  {
+    "ts": 1796222893.143,
+    "serial": "2352",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"uname -a\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r3.log",
+    "event_id": "73ce0263bfc89d63"
+  },
+  {
+    "ts": 1796222895.213,
+    "serial": "2367",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"uname -a\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r3.log",
+    "event_id": "4f21391e01ba6573"
+  },
+  {
+    "ts": 1796222897.292,
+    "serial": "2382",
+    "label": "malicious",
+    "command": "bash -c echo '*/4 * * * * /tmp/.uffcb01.sh' > /tmp/.cffcb01; crontab /tmp/.cffcb01; crontab -l; crontab -r; rm -f /tmp/.cffcb01",
+    "source_file": "lotl_T1053.003_cron_install_r3.log",
+    "event_id": "656c1144690e5fd2"
+  },
+  {
+    "ts": 1796222899.341,
+    "serial": "2398",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.uffcb01.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r3.log",
+    "event_id": "aedd215d063a0e08"
+  },
+  {
+    "ts": 1796222901.395,
+    "serial": "2412",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkerffcb01; /tmp/.kworkerffcb01 -c 'uname -a'; rm -f /tmp/.kworkerffcb01",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r3.log",
+    "event_id": "13b81216c7b3367d"
+  },
+  {
+    "ts": 1796222903.446,
+    "serial": "2428",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; uname -a",
+    "source_file": "lotl_T1070.003_history_clear_r3.log",
+    "event_id": "a705a22905810a75"
+  },
+  {
+    "ts": 1796222905.493,
+    "serial": "2441",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rffcb01.sh; sh /tmp/.rffcb01.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r3.log",
+    "event_id": "c0651aa72fe4f29c"
+  },
+  {
+    "ts": 1796222907.563,
+    "serial": "2469",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuname -a\\n' > /tmp/.xffcb01; chmod 777 /tmp/.xffcb01; /tmp/.xffcb01; rm -f /tmp/.xffcb01",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r3.log",
+    "event_id": "839afacee7375d27"
+  },
+  {
+    "ts": 1796222909.625,
+    "serial": "2485",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_ffcb01; cp /bin/ls /tmp/.cache_ffcb01/ls; /tmp/.cache_ffcb01/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r3.log",
+    "event_id": "ff538e8fdd422a8f"
+  },
+  {
+    "ts": 1796222911.714,
+    "serial": "2512",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r4.log",
+    "event_id": "3a207cf088bc4e11"
+  },
+  {
+    "ts": 1796222913.767,
+    "serial": "2527",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -14; ps -eo pid,comm,%cpu --sort=-%cpu | head -9",
+    "source_file": "benign_proc_monitor_r4.log",
+    "event_id": "4569ad2cf3242a78"
+  },
+  {
+    "ts": 1796222916.046,
+    "serial": "2543",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -9",
+    "source_file": "benign_service_status_r4.log",
+    "event_id": "2900509207e81ce2"
+  },
+  {
+    "ts": 1796222918.108,
+    "serial": "2559",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -4; journalctl -p err -n 20 --no-pager",
+    "source_file": "benign_log_grep_r4.log",
+    "event_id": "0166a5a79bda0521"
+  },
+  {
+    "ts": 1796222920.161,
+    "serial": "2574",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -4 2>/dev/null | head",
+    "source_file": "benign_find_logs_r4.log",
+    "event_id": "e2029137226a3a58"
+  },
+  {
+    "ts": 1796222922.208,
+    "serial": "2588",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_bf4d4c.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_bf4d4c.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r4.log",
+    "event_id": "e2f3302a5f1f0ac3"
+  },
+  {
+    "ts": 1796222924.262,
+    "serial": "2605",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -6",
+    "source_file": "benign_pkg_policy_r4.log",
+    "event_id": "302d316e2ef8b70e"
+  },
+  {
+    "ts": 1796222926.343,
+    "serial": "2627",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r4.log",
+    "event_id": "7047168685bce940"
+  },
+  {
+    "ts": 1796222928.398,
+    "serial": "2642",
+    "label": "benign",
+    "command": "bash -c last -n 7; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r4.log",
+    "event_id": "439dc116ac484ee7"
+  },
+  {
+    "ts": 1796222930.45,
+    "serial": "2656",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/issue; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r4.log",
+    "event_id": "6340880a25afaaa6"
+  },
+  {
+    "ts": 1796222932.51,
+    "serial": "2672",
+    "label": "benign",
+    "command": "bash -c cp /etc/issue /home/olaolus/a_bf4d4c.txt; gzip -f /home/olaolus/a_bf4d4c.txt; gunzip -f /home/olaolus/a_bf4d4c.txt.gz; r",
+    "source_file": "benign_archive_logs_r4.log",
+    "event_id": "7384f7ae56fe80d2"
+  },
+  {
+    "ts": 1796222934.56,
+    "serial": "2692",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -7",
+    "source_file": "benign_uptime_report_r4.log",
+    "event_id": "415b1cd263308b69"
+  },
+  {
+    "ts": 1796222936.671,
+    "serial": "2722",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r4.log",
+    "event_id": "d526fe616d2bda47"
+  },
+  {
+    "ts": 1796222938.725,
+    "serial": "2736",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report bf4d4c\\n' > /home/olaolus/report_bf4d4c.sh; chmod 744 /home/olaolus/report_bf4d4c.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r4.log",
+    "event_id": "ca23c9693a4856b5"
+  },
+  {
+    "ts": 1796222940.778,
+    "serial": "2751",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/issue -o /home/olaolus/dl_bf4d4c.txt; head -3 /home/olaolus/dl_bf4d4c.txt; rm -f /home/olaolus/dl_bf",
+    "source_file": "benign_hard_curl_download_r4.log",
+    "event_id": "90a1e0616c05e136"
+  },
+  {
+    "ts": 1796222942.839,
+    "serial": "2766",
+    "label": "benign",
+    "command": "bash -c base64 /etc/issue; echo 'config backup bf4d4c' | base64",
+    "source_file": "benign_hard_base64_encode_r4.log",
+    "event_id": "29a43b491a01d4b8"
+  },
+  {
+    "ts": 1796222944.899,
+    "serial": "2781",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSBiZjRkNGMK | base64 -d > /home/olaolus/dec_bf4d4c.txt; cat /home/olaolus/dec_bf4d4c.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r4.log",
+    "event_id": "339a167c1076a3f6"
+  },
+  {
+    "ts": 1796222946.957,
+    "serial": "2796",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(40)))'",
+    "source_file": "benign_hard_python_script_r4.log",
+    "event_id": "bc11ae7f15fe5ad2"
+  },
+  {
+    "ts": 1796222949.054,
+    "serial": "2814",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r4.log",
+    "event_id": "110a670883a8b23e"
+  },
+  {
+    "ts": 1796222951.112,
+    "serial": "2831",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_bf4d4c.sh; sh /home/olaolus/check_bf4d4c.sh; rm -f /home/olaolus/check_bf",
+    "source_file": "benign_hard_sh_script_r4.log",
+    "event_id": "d94b6d3959a2efd0"
+  },
+  {
+    "ts": 1796222953.161,
+    "serial": "2847",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_bf4d4c; echo data > /tmp/build_bf4d4c/out.txt; wc -l /tmp/build_bf4d4c/out.txt; rm -rf /tmp/build_bf",
+    "source_file": "benign_hard_tmp_work_r4.log",
+    "event_id": "c97170733daa30a8"
+  },
+  {
+    "ts": 1796222955.218,
+    "serial": "2862",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 6); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r4.log",
+    "event_id": "fecb9bae551ff57c"
+  },
+  {
+    "ts": 1796222957.274,
+    "serial": "2887",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,6p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r4.log",
+    "event_id": "d57de52a2de44d5f"
+  },
+  {
+    "ts": 1796222959.324,
+    "serial": "2901",
+    "label": "benign",
+    "command": "bash -c head -6 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r4.log",
+    "event_id": "4060591c70a95464"
+  },
+  {
+    "ts": 1796222961.378,
+    "serial": "2916",
+    "label": "malicious",
+    "command": "bash -c echo aG9zdG5hbWU= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r4.log",
+    "event_id": "6ed7761c7506c4b5"
+  },
+  {
+    "ts": 1796222963.427,
+    "serial": "2931",
+    "label": "malicious",
+    "command": "bash -c echo 686f73746e616d65 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r4.log",
+    "event_id": "f9024c4b346a8212"
+  },
+  {
+    "ts": 1796222965.475,
+    "serial": "2948",
+    "label": "malicious",
+    "command": "bash -c echo 'emantsoh' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r4.log",
+    "event_id": "fd8f67f7c48aa314"
+  },
+  {
+    "ts": 1796222967.525,
+    "serial": "2963",
+    "label": "malicious",
+    "command": "bash -c printf '\\150\\157\\163\\164\\156\\141\\155\\145' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r4.log",
+    "event_id": "b6e883e4ae135890"
+  },
+  {
+    "ts": 1796222969.573,
+    "serial": "2977",
+    "label": "malicious",
+    "command": "bash -c echo aG9zdG5hbWU= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r4.log",
+    "event_id": "78acaef5f1bebcc8"
+  },
+  {
+    "ts": 1796222971.625,
+    "serial": "2992",
+    "label": "malicious",
+    "command": "bash -c echo aG9zdG5hbWU= > /tmp/.ebf4d4c; base64 -d /tmp/.ebf4d4c > /tmp/.sbf4d4c.sh; sh /tmp/.sbf4d4c.sh; rm -f /tmp/.ebf4d4c ",
+    "source_file": "lotl_T1140_b64_file_exec_r4.log",
+    "event_id": "06c57b62b081db13"
+  },
+  {
+    "ts": 1796222973.673,
+    "serial": "3008",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/src_bf4d4c; curl -s file:///tmp/src_bf4d4c -o /tmp/.ubf4d4c.sh; chmod +x /tmp/.ubf",
+    "source_file": "lotl_T1105_curl_hidden_exec_r4.log",
+    "event_id": "1e15308d91d62e4e"
+  },
+  {
+    "ts": 1796222975.736,
+    "serial": "3025",
+    "label": "malicious",
+    "command": "bash -c printf 'hostname\\n' > /tmp/srcp_bf4d4c; python3 -c \"import urllib.request as u; open('/tmp/.pbf4d4c','wb').write(u.urlop",
+    "source_file": "lotl_T1105_python_download_exec_r4.log",
+    "event_id": "75de74d22371feb1"
+  },
+  {
+    "ts": 1796222977.837,
+    "serial": "3041",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"hostname\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r4.log",
+    "event_id": "a81861e85cb3bb36"
+  },
+  {
+    "ts": 1796222979.906,
+    "serial": "3056",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"hostname\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r4.log",
+    "event_id": "40a6e17c43f6dfc0"
+  },
+  {
+    "ts": 1796222981.979,
+    "serial": "3071",
+    "label": "malicious",
+    "command": "bash -c echo '*/5 * * * * /tmp/.ubf4d4c.sh' > /tmp/.cbf4d4c; crontab /tmp/.cbf4d4c; crontab -l; crontab -r; rm -f /tmp/.cbf4d4c",
+    "source_file": "lotl_T1053.003_cron_install_r4.log",
+    "event_id": "31c1d64af3543cbf"
+  },
+  {
+    "ts": 1796222984.035,
+    "serial": "3087",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.ubf4d4c.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r4.log",
+    "event_id": "24424b78770caf4a"
+  },
+  {
+    "ts": 1796222986.089,
+    "serial": "3101",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkerbf4d4c; /tmp/.kworkerbf4d4c -c 'hostname'; rm -f /tmp/.kworkerbf4d4c",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r4.log",
+    "event_id": "552b63a5d0bd2e44"
+  },
+  {
+    "ts": 1796222988.144,
+    "serial": "3117",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; hostname",
+    "source_file": "lotl_T1070.003_history_clear_r4.log",
+    "event_id": "da360dae5bf00cc6"
+  },
+  {
+    "ts": 1796222990.197,
+    "serial": "3130",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rbf4d4c.sh; sh /tmp/.rbf4d4c.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r4.log",
+    "event_id": "16fca02d4c90e5c3"
+  },
+  {
+    "ts": 1796222992.262,
+    "serial": "3150",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nhostname\\n' > /tmp/.xbf4d4c; chmod 777 /tmp/.xbf4d4c; /tmp/.xbf4d4c; rm -f /tmp/.xbf4d4c",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r4.log",
+    "event_id": "381fdcff96ccd0fd"
+  },
+  {
+    "ts": 1796222994.311,
+    "serial": "3166",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_bf4d4c; cp /bin/ls /tmp/.cache_bf4d4c/ls; /tmp/.cache_bf4d4c/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r4.log",
+    "event_id": "51c0c137d46ff035"
+  },
+  {
+    "ts": 1796222996.391,
+    "serial": "3193",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r5.log",
+    "event_id": "b9c1b8a0afe7a0ac"
+  },
+  {
+    "ts": 1796222998.442,
+    "serial": "3208",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -15; ps -eo pid,comm,%cpu --sort=-%cpu | head -10",
+    "source_file": "benign_proc_monitor_r5.log",
+    "event_id": "70b29da8520423ab"
+  },
+  {
+    "ts": 1796223000.716,
+    "serial": "3224",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -10",
+    "source_file": "benign_service_status_r5.log",
+    "event_id": "4210583d26ea640d"
+  },
+  {
+    "ts": 1796223002.776,
+    "serial": "3247",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -5; journalctl -p err -n 25 --no-pager",
+    "source_file": "benign_log_grep_r5.log",
+    "event_id": "8ff9fec57bd7f152"
+  },
+  {
+    "ts": 1796223004.828,
+    "serial": "3262",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -5 2>/dev/null | head",
+    "source_file": "benign_find_logs_r5.log",
+    "event_id": "f33a126372a14f1c"
+  },
+  {
+    "ts": 1796223006.875,
+    "serial": "3276",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_18b7c0.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_18b7c0.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r5.log",
+    "event_id": "a5d72ada25ab0177"
+  },
+  {
+    "ts": 1796223008.928,
+    "serial": "3301",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -7",
+    "source_file": "benign_pkg_policy_r5.log",
+    "event_id": "5efcfaa4de7caf5b"
+  },
+  {
+    "ts": 1796223011.003,
+    "serial": "3323",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r5.log",
+    "event_id": "2d2ae1c012676070"
+  },
+  {
+    "ts": 1796223013.06,
+    "serial": "3338",
+    "label": "benign",
+    "command": "bash -c last -n 8; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r5.log",
+    "event_id": "3fb4a6b4776efd18"
+  },
+  {
+    "ts": 1796223015.111,
+    "serial": "3352",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/timezone; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r5.log",
+    "event_id": "5fbfc9e7553d2b28"
+  },
+  {
+    "ts": 1796223017.161,
+    "serial": "3368",
+    "label": "benign",
+    "command": "bash -c cp /etc/timezone /home/olaolus/a_18b7c0.txt; gzip -f /home/olaolus/a_18b7c0.txt; gunzip -f /home/olaolus/a_18b7c0.txt.gz",
+    "source_file": "benign_archive_logs_r5.log",
+    "event_id": "6e910669bbecf9e3"
+  },
+  {
+    "ts": 1796223019.213,
+    "serial": "3388",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -8",
+    "source_file": "benign_uptime_report_r5.log",
+    "event_id": "3e27bc3f697bfae1"
+  },
+  {
+    "ts": 1796223021.321,
+    "serial": "3418",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r5.log",
+    "event_id": "c2f5b42667ca9a04"
+  },
+  {
+    "ts": 1796223023.373,
+    "serial": "3432",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report 18b7c0\\n' > /home/olaolus/report_18b7c0.sh; chmod 711 /home/olaolus/report_18b7c0.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r5.log",
+    "event_id": "72ea37bdd7e73119"
+  },
+  {
+    "ts": 1796223025.426,
+    "serial": "3447",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/timezone -o /home/olaolus/dl_18b7c0.txt; head -3 /home/olaolus/dl_18b7c0.txt; rm -f /home/olaolus/dl",
+    "source_file": "benign_hard_curl_download_r5.log",
+    "event_id": "266acaf457fd7b0b"
+  },
+  {
+    "ts": 1796223027.485,
+    "serial": "3462",
+    "label": "benign",
+    "command": "bash -c base64 /etc/timezone; echo 'config backup 18b7c0' | base64",
+    "source_file": "benign_hard_base64_encode_r5.log",
+    "event_id": "b1863a6cea0392d7"
+  },
+  {
+    "ts": 1796223029.544,
+    "serial": "3477",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSAxOGI3YzAK | base64 -d > /home/olaolus/dec_18b7c0.txt; cat /home/olaolus/dec_18b7c0.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r5.log",
+    "event_id": "ebc696267c63002f"
+  },
+  {
+    "ts": 1796223031.604,
+    "serial": "3492",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(50)))'",
+    "source_file": "benign_hard_python_script_r5.log",
+    "event_id": "10e91f7cb9976a13"
+  },
+  {
+    "ts": 1796223033.697,
+    "serial": "3510",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r5.log",
+    "event_id": "f79c8130cf186e2d"
+  },
+  {
+    "ts": 1796223035.773,
+    "serial": "3527",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_18b7c0.sh; sh /home/olaolus/check_18b7c0.sh; rm -f /home/olaolus/check_18",
+    "source_file": "benign_hard_sh_script_r5.log",
+    "event_id": "7b25774fc843f900"
+  },
+  {
+    "ts": 1796223037.826,
+    "serial": "3543",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_18b7c0; echo data > /tmp/build_18b7c0/out.txt; wc -l /tmp/build_18b7c0/out.txt; rm -rf /tmp/build_18",
+    "source_file": "benign_hard_tmp_work_r5.log",
+    "event_id": "9b65dcf430e94ed7"
+  },
+  {
+    "ts": 1796223039.878,
+    "serial": "3558",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 7); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r5.log",
+    "event_id": "6e71238492fd87dd"
+  },
+  {
+    "ts": 1796223041.929,
+    "serial": "3575",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,7p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r5.log",
+    "event_id": "5d7a9f691b8a48ae"
+  },
+  {
+    "ts": 1796223043.974,
+    "serial": "3589",
+    "label": "benign",
+    "command": "bash -c head -7 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r5.log",
+    "event_id": "f98c2f029fbeac6d"
+  },
+  {
+    "ts": 1796223046.028,
+    "serial": "3604",
+    "label": "malicious",
+    "command": "bash -c echo aWQ7IGRhdGU= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r5.log",
+    "event_id": "14bbe93356948216"
+  },
+  {
+    "ts": 1796223048.079,
+    "serial": "3620",
+    "label": "malicious",
+    "command": "bash -c echo 69643b2064617465 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r5.log",
+    "event_id": "7f63c320e452e620"
+  },
+  {
+    "ts": 1796223050.137,
+    "serial": "3638",
+    "label": "malicious",
+    "command": "bash -c echo 'etad ;di' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r5.log",
+    "event_id": "7efb20b471a0bfe2"
+  },
+  {
+    "ts": 1796223052.193,
+    "serial": "3654",
+    "label": "malicious",
+    "command": "bash -c printf '\\151\\144\\073\\040\\144\\141\\164\\145' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r5.log",
+    "event_id": "cb60d063ce8af5af"
+  },
+  {
+    "ts": 1796223054.252,
+    "serial": "3669",
+    "label": "malicious",
+    "command": "bash -c echo aWQ7IGRhdGU= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r5.log",
+    "event_id": "86a771be8ee49385"
+  },
+  {
+    "ts": 1796223056.308,
+    "serial": "3685",
+    "label": "malicious",
+    "command": "bash -c echo aWQ7IGRhdGU= > /tmp/.e18b7c0; base64 -d /tmp/.e18b7c0 > /tmp/.s18b7c0.sh; sh /tmp/.s18b7c0.sh; rm -f /tmp/.e18b7c0 ",
+    "source_file": "lotl_T1140_b64_file_exec_r5.log",
+    "event_id": "0e966b7fbac4b991"
+  },
+  {
+    "ts": 1796223058.365,
+    "serial": "3710",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid; date\\n' > /tmp/src_18b7c0; curl -s file:///tmp/src_18b7c0 -o /tmp/.u18b7c0.sh; chmod +x /tmp/.u18",
+    "source_file": "lotl_T1105_curl_hidden_exec_r5.log",
+    "event_id": "8502cfe782d637fc"
+  },
+  {
+    "ts": 1796223060.427,
+    "serial": "3728",
+    "label": "malicious",
+    "command": "bash -c printf 'id; date\\n' > /tmp/srcp_18b7c0; python3 -c \"import urllib.request as u; open('/tmp/.p18b7c0','wb').write(u.urlop",
+    "source_file": "lotl_T1105_python_download_exec_r5.log",
+    "event_id": "d849baf0ec51e370"
+  },
+  {
+    "ts": 1796223062.528,
+    "serial": "3745",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"id; date\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r5.log",
+    "event_id": "5c10a122f36d2d23"
+  },
+  {
+    "ts": 1796223064.602,
+    "serial": "3765",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"id; date\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r5.log",
+    "event_id": "2fc497f56b814741"
+  },
+  {
+    "ts": 1796223066.679,
+    "serial": "3781",
+    "label": "malicious",
+    "command": "bash -c echo '*/6 * * * * /tmp/.u18b7c0.sh' > /tmp/.c18b7c0; crontab /tmp/.c18b7c0; crontab -l; crontab -r; rm -f /tmp/.c18b7c0",
+    "source_file": "lotl_T1053.003_cron_install_r5.log",
+    "event_id": "3253dda34ee89f5a"
+  },
+  {
+    "ts": 1796223068.734,
+    "serial": "3797",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.u18b7c0.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r5.log",
+    "event_id": "29c0479c3ec50963"
+  },
+  {
+    "ts": 1796223070.788,
+    "serial": "3811",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworker18b7c0; /tmp/.kworker18b7c0 -c 'id; date'; rm -f /tmp/.kworker18b7c0",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r5.log",
+    "event_id": "518f008167b71077"
+  },
+  {
+    "ts": 1796223072.843,
+    "serial": "3828",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; id; date",
+    "source_file": "lotl_T1070.003_history_clear_r5.log",
+    "event_id": "8a08a88bdd3e6ed3"
+  },
+  {
+    "ts": 1796223074.897,
+    "serial": "3842",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.r18b7c0.sh; sh /tmp/.r18b7c0.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r5.log",
+    "event_id": "ef40a94914353cce"
+  },
+  {
+    "ts": 1796223076.961,
+    "serial": "3862",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid; date\\n' > /tmp/.x18b7c0; chmod 777 /tmp/.x18b7c0; /tmp/.x18b7c0; rm -f /tmp/.x18b7c0",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r5.log",
+    "event_id": "0a457f211832ce24"
+  },
+  {
+    "ts": 1796223079.024,
+    "serial": "3879",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_18b7c0; cp /bin/ls /tmp/.cache_18b7c0/ls; /tmp/.cache_18b7c0/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r5.log",
+    "event_id": "a15f02bd2c60e2db"
+  },
+  {
+    "ts": 1796224163.854,
+    "serial": "4040",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r1.log",
+    "event_id": "e792ee1a43af9c16"
+  },
+  {
+    "ts": 1796224165.909,
+    "serial": "4055",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -11; ps -eo pid,comm,%cpu --sort=-%cpu | head -6",
+    "source_file": "benign_proc_monitor_r1.log",
+    "event_id": "3f96e924901f12c1"
+  },
+  {
+    "ts": 1796224168.192,
+    "serial": "4071",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -6",
+    "source_file": "benign_service_status_r1.log",
+    "event_id": "0b315c435f4a8ee0"
+  },
+  {
+    "ts": 1796224170.253,
+    "serial": "4087",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -1; journalctl -p err -n 5 --no-pager",
+    "source_file": "benign_log_grep_r1.log",
+    "event_id": "ebbfd92126d0e626"
+  },
+  {
+    "ts": 1796224172.319,
+    "serial": "4102",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -1 2>/dev/null | head",
+    "source_file": "benign_find_logs_r1.log",
+    "event_id": "4530de1046af25db"
+  },
+  {
+    "ts": 1796224174.373,
+    "serial": "4116",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_2ae7f0.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_2ae7f0.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r1.log",
+    "event_id": "c17aebf7e839b927"
+  },
+  {
+    "ts": 1796224176.43,
+    "serial": "4133",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -3",
+    "source_file": "benign_pkg_policy_r1.log",
+    "event_id": "1495a73a9dd47865"
+  },
+  {
+    "ts": 1796224178.505,
+    "serial": "4155",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r1.log",
+    "event_id": "64245de948602d16"
+  },
+  {
+    "ts": 1796224180.554,
+    "serial": "4170",
+    "label": "benign",
+    "command": "bash -c last -n 4; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r1.log",
+    "event_id": "4dbca642ff300cf5"
+  },
+  {
+    "ts": 1796224182.611,
+    "serial": "4184",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/os-release; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r1.log",
+    "event_id": "40f40be4382caa05"
+  },
+  {
+    "ts": 1796224184.67,
+    "serial": "4200",
+    "label": "benign",
+    "command": "bash -c cp /etc/os-release /home/olaolus/a_2ae7f0.txt; gzip -f /home/olaolus/a_2ae7f0.txt; gunzip -f /home/olaolus/a_2ae7f0.txt.",
+    "source_file": "benign_archive_logs_r1.log",
+    "event_id": "4c1ccf150efba702"
+  },
+  {
+    "ts": 1796224186.724,
+    "serial": "4220",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -4",
+    "source_file": "benign_uptime_report_r1.log",
+    "event_id": "759b6416d3ba60b5"
+  },
+  {
+    "ts": 1796224188.842,
+    "serial": "4250",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r1.log",
+    "event_id": "ce3cb2ca0da8809c"
+  },
+  {
+    "ts": 1796224190.894,
+    "serial": "4264",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report 2ae7f0\\n' > /home/olaolus/report_2ae7f0.sh; chmod 755 /home/olaolus/report_2ae7f0.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r1.log",
+    "event_id": "0ce7f90622e29bf1"
+  },
+  {
+    "ts": 1796224192.938,
+    "serial": "4279",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/os-release -o /home/olaolus/dl_2ae7f0.txt; head -3 /home/olaolus/dl_2ae7f0.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_curl_download_r1.log",
+    "event_id": "666c89276332ab6f"
+  },
+  {
+    "ts": 1796224194.999,
+    "serial": "4294",
+    "label": "benign",
+    "command": "bash -c base64 /etc/os-release; echo 'config backup 2ae7f0' | base64",
+    "source_file": "benign_hard_base64_encode_r1.log",
+    "event_id": "4a8c6620aedd0d58"
+  },
+  {
+    "ts": 1796224197.054,
+    "serial": "4309",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSAyYWU3ZjAK | base64 -d > /home/olaolus/dec_2ae7f0.txt; cat /home/olaolus/dec_2ae7f0.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r1.log",
+    "event_id": "2218a62a4e9f15ba"
+  },
+  {
+    "ts": 1796224199.106,
+    "serial": "4324",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(10)))'",
+    "source_file": "benign_hard_python_script_r1.log",
+    "event_id": "d1615688edc40fb7"
+  },
+  {
+    "ts": 1796224201.202,
+    "serial": "4349",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r1.log",
+    "event_id": "a133c4a00bbdd046"
+  },
+  {
+    "ts": 1796224203.279,
+    "serial": "4366",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_2ae7f0.sh; sh /home/olaolus/check_2ae7f0.sh; rm -f /home/olaolus/check_2a",
+    "source_file": "benign_hard_sh_script_r1.log",
+    "event_id": "f3ed046af26878e5"
+  },
+  {
+    "ts": 1796224205.33,
+    "serial": "4382",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_2ae7f0; echo data > /tmp/build_2ae7f0/out.txt; wc -l /tmp/build_2ae7f0/out.txt; rm -rf /tmp/build_2a",
+    "source_file": "benign_hard_tmp_work_r1.log",
+    "event_id": "4d41346dce340d4d"
+  },
+  {
+    "ts": 1796224248.252,
+    "serial": "4446",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r6.log",
+    "event_id": "c68aadaf7afb46ed"
+  },
+  {
+    "ts": 1796224250.305,
+    "serial": "4461",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -16; ps -eo pid,comm,%cpu --sort=-%cpu | head -11",
+    "source_file": "benign_proc_monitor_r6.log",
+    "event_id": "6d062a758b33d550"
+  },
+  {
+    "ts": 1796224252.573,
+    "serial": "4477",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -11",
+    "source_file": "benign_service_status_r6.log",
+    "event_id": "25a6d2392adef409"
+  },
+  {
+    "ts": 1796224254.63,
+    "serial": "4493",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -6; journalctl -p err -n 30 --no-pager",
+    "source_file": "benign_log_grep_r6.log",
+    "event_id": "e1624f060a45c274"
+  },
+  {
+    "ts": 1796224256.683,
+    "serial": "4508",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -6 2>/dev/null | head",
+    "source_file": "benign_find_logs_r6.log",
+    "event_id": "11fb6684135e98da"
+  },
+  {
+    "ts": 1796224258.731,
+    "serial": "4522",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_abd932.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_abd932.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r6.log",
+    "event_id": "fd8e3da0eb825d8e"
+  },
+  {
+    "ts": 1796224260.789,
+    "serial": "4539",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -8",
+    "source_file": "benign_pkg_policy_r6.log",
+    "event_id": "8dba842a7fcc9fad"
+  },
+  {
+    "ts": 1796224262.872,
+    "serial": "4561",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r6.log",
+    "event_id": "565259162e0be27e"
+  },
+  {
+    "ts": 1796224264.922,
+    "serial": "4576",
+    "label": "benign",
+    "command": "bash -c last -n 9; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r6.log",
+    "event_id": "6cecfcf38059184a"
+  },
+  {
+    "ts": 1796224266.975,
+    "serial": "4590",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/shells; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r6.log",
+    "event_id": "26660eaefae6c7d5"
+  },
+  {
+    "ts": 1796224269.035,
+    "serial": "4606",
+    "label": "benign",
+    "command": "bash -c cp /etc/shells /home/olaolus/a_abd932.txt; gzip -f /home/olaolus/a_abd932.txt; gunzip -f /home/olaolus/a_abd932.txt.gz; ",
+    "source_file": "benign_archive_logs_r6.log",
+    "event_id": "b82c51b0f8caf0fd"
+  },
+  {
+    "ts": 1796224271.089,
+    "serial": "4626",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -9",
+    "source_file": "benign_uptime_report_r6.log",
+    "event_id": "1c55f9383b45b4a5"
+  },
+  {
+    "ts": 1796224273.206,
+    "serial": "4656",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r6.log",
+    "event_id": "b0c6ea84d2702b6c"
+  },
+  {
+    "ts": 1796224275.258,
+    "serial": "4670",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report abd932\\n' > /home/olaolus/report_abd932.sh; chmod 755 /home/olaolus/report_abd932.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r6.log",
+    "event_id": "ea65ce6242576c54"
+  },
+  {
+    "ts": 1796224277.308,
+    "serial": "4685",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/shells -o /home/olaolus/dl_abd932.txt; head -3 /home/olaolus/dl_abd932.txt; rm -f /home/olaolus/dl_a",
+    "source_file": "benign_hard_curl_download_r6.log",
+    "event_id": "e92623324cbf4d25"
+  },
+  {
+    "ts": 1796224279.37,
+    "serial": "4700",
+    "label": "benign",
+    "command": "bash -c base64 /etc/shells; echo 'config backup abd932' | base64",
+    "source_file": "benign_hard_base64_encode_r6.log",
+    "event_id": "541268e56a03e453"
+  },
+  {
+    "ts": 1796224281.414,
+    "serial": "4715",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSBhYmQ5MzIK | base64 -d > /home/olaolus/dec_abd932.txt; cat /home/olaolus/dec_abd932.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r6.log",
+    "event_id": "95145b08002ae06f"
+  },
+  {
+    "ts": 1796224283.46,
+    "serial": "4730",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(60)))'",
+    "source_file": "benign_hard_python_script_r6.log",
+    "event_id": "1311dda13d327f37"
+  },
+  {
+    "ts": 1796224285.549,
+    "serial": "4748",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r6.log",
+    "event_id": "1e5eca5da0f255a7"
+  },
+  {
+    "ts": 1796224287.624,
+    "serial": "4765",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_abd932.sh; sh /home/olaolus/check_abd932.sh; rm -f /home/olaolus/check_ab",
+    "source_file": "benign_hard_sh_script_r6.log",
+    "event_id": "00597ea99c02bc4d"
+  },
+  {
+    "ts": 1796224289.675,
+    "serial": "4781",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_abd932; echo data > /tmp/build_abd932/out.txt; wc -l /tmp/build_abd932/out.txt; rm -rf /tmp/build_ab",
+    "source_file": "benign_hard_tmp_work_r6.log",
+    "event_id": "e91ecb7c7a6a8a35"
+  },
+  {
+    "ts": 1796224291.73,
+    "serial": "4796",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 8); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r6.log",
+    "event_id": "d3172897a6807aaf"
+  },
+  {
+    "ts": 1796224293.789,
+    "serial": "4813",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,8p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r6.log",
+    "event_id": "93f2cab9043c29df"
+  },
+  {
+    "ts": 1796224295.838,
+    "serial": "4827",
+    "label": "benign",
+    "command": "bash -c head -8 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r6.log",
+    "event_id": "e7d09742a15ee5f2"
+  },
+  {
+    "ts": 1796224297.897,
+    "serial": "4850",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLXI= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r6.log",
+    "event_id": "f05c11863dcc77cf"
+  },
+  {
+    "ts": 1796224299.945,
+    "serial": "4865",
+    "label": "malicious",
+    "command": "bash -c echo 756e616d65202d72 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r6.log",
+    "event_id": "6c243e05085be60d"
+  },
+  {
+    "ts": 1796224301.992,
+    "serial": "4882",
+    "label": "malicious",
+    "command": "bash -c echo 'r- emanu' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r6.log",
+    "event_id": "9e367ffc38c15957"
+  },
+  {
+    "ts": 1796224304.037,
+    "serial": "4897",
+    "label": "malicious",
+    "command": "bash -c printf '\\165\\156\\141\\155\\145\\040\\055\\162' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r6.log",
+    "event_id": "002f17b88a151a2b"
+  },
+  {
+    "ts": 1796224306.091,
+    "serial": "4911",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLXI= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r6.log",
+    "event_id": "8c9a5485555a034a"
+  },
+  {
+    "ts": 1796224308.144,
+    "serial": "4926",
+    "label": "malicious",
+    "command": "bash -c echo dW5hbWUgLXI= > /tmp/.eabd932; base64 -d /tmp/.eabd932 > /tmp/.sabd932.sh; sh /tmp/.sabd932.sh; rm -f /tmp/.eabd932 ",
+    "source_file": "lotl_T1140_b64_file_exec_r6.log",
+    "event_id": "aab5225a300fecb8"
+  },
+  {
+    "ts": 1796224310.197,
+    "serial": "4942",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuname -r\\n' > /tmp/src_abd932; curl -s file:///tmp/src_abd932 -o /tmp/.uabd932.sh; chmod +x /tmp/.uab",
+    "source_file": "lotl_T1105_curl_hidden_exec_r6.log",
+    "event_id": "4921dcf5d1ed6e2e"
+  },
+  {
+    "ts": 1796224312.254,
+    "serial": "4959",
+    "label": "malicious",
+    "command": "bash -c printf 'uname -r\\n' > /tmp/srcp_abd932; python3 -c \"import urllib.request as u; open('/tmp/.pabd932','wb').write(u.urlop",
+    "source_file": "lotl_T1105_python_download_exec_r6.log",
+    "event_id": "b34b6df2460fb1fd"
+  },
+  {
+    "ts": 1796224314.356,
+    "serial": "4975",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"uname -r\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r6.log",
+    "event_id": "d3769b1dac2eab58"
+  },
+  {
+    "ts": 1796224316.427,
+    "serial": "4990",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"uname -r\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r6.log",
+    "event_id": "e79c3ebc21bd7232"
+  },
+  {
+    "ts": 1796224318.509,
+    "serial": "5005",
+    "label": "malicious",
+    "command": "bash -c echo '*/7 * * * * /tmp/.uabd932.sh' > /tmp/.cabd932; crontab /tmp/.cabd932; crontab -l; crontab -r; rm -f /tmp/.cabd932",
+    "source_file": "lotl_T1053.003_cron_install_r6.log",
+    "event_id": "85abb5dbebd89e5d"
+  },
+  {
+    "ts": 1796224320.559,
+    "serial": "5021",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.uabd932.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r6.log",
+    "event_id": "c508a329b5ea907f"
+  },
+  {
+    "ts": 1796224322.605,
+    "serial": "5035",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkerabd932; /tmp/.kworkerabd932 -c 'uname -r'; rm -f /tmp/.kworkerabd932",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r6.log",
+    "event_id": "c04d96bc1ee5ebf4"
+  },
+  {
+    "ts": 1796224324.66,
+    "serial": "5051",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; uname -r",
+    "source_file": "lotl_T1070.003_history_clear_r6.log",
+    "event_id": "b491d0c45a070d9b"
+  },
+  {
+    "ts": 1796224326.706,
+    "serial": "5064",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.rabd932.sh; sh /tmp/.rabd932.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r6.log",
+    "event_id": "91cff6ca18386030"
+  },
+  {
+    "ts": 1796224328.777,
+    "serial": "5084",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuname -r\\n' > /tmp/.xabd932; chmod 777 /tmp/.xabd932; /tmp/.xabd932; rm -f /tmp/.xabd932",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r6.log",
+    "event_id": "f89eafacf609599f"
+  },
+  {
+    "ts": 1796224330.827,
+    "serial": "5100",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_abd932; cp /bin/ls /tmp/.cache_abd932/ls; /tmp/.cache_abd932/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r6.log",
+    "event_id": "6b56c0d6f3e407af"
+  },
+  {
+    "ts": 1796224332.909,
+    "serial": "5127",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r7.log",
+    "event_id": "84fbc247c0236ea8"
+  },
+  {
+    "ts": 1796224334.959,
+    "serial": "5142",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -17; ps -eo pid,comm,%cpu --sort=-%cpu | head -12",
+    "source_file": "benign_proc_monitor_r7.log",
+    "event_id": "1b49c3e8bf5bef77"
+  },
+  {
+    "ts": 1796224337.239,
+    "serial": "5158",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -12",
+    "source_file": "benign_service_status_r7.log",
+    "event_id": "55da4110186cec1b"
+  },
+  {
+    "ts": 1796224339.3,
+    "serial": "5174",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -7; journalctl -p err -n 35 --no-pager",
+    "source_file": "benign_log_grep_r7.log",
+    "event_id": "de6466a3af21e170"
+  },
+  {
+    "ts": 1796224341.354,
+    "serial": "5189",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -7 2>/dev/null | head",
+    "source_file": "benign_find_logs_r7.log",
+    "event_id": "a2feef60eb6535ff"
+  },
+  {
+    "ts": 1796224343.404,
+    "serial": "5203",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_29b675.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_29b675.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r7.log",
+    "event_id": "f13b0f76dd5a54bf"
+  },
+  {
+    "ts": 1796224345.46,
+    "serial": "5220",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -9",
+    "source_file": "benign_pkg_policy_r7.log",
+    "event_id": "a98f064512285893"
+  },
+  {
+    "ts": 1796224347.531,
+    "serial": "5250",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r7.log",
+    "event_id": "373b022f8fb33498"
+  },
+  {
+    "ts": 1796224349.586,
+    "serial": "5265",
+    "label": "benign",
+    "command": "bash -c last -n 10; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r7.log",
+    "event_id": "cd7aefc87ffa3b24"
+  },
+  {
+    "ts": 1796224351.634,
+    "serial": "5279",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/fstab; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r7.log",
+    "event_id": "a2437690be44a74d"
+  },
+  {
+    "ts": 1796224353.69,
+    "serial": "5295",
+    "label": "benign",
+    "command": "bash -c cp /etc/fstab /home/olaolus/a_29b675.txt; gzip -f /home/olaolus/a_29b675.txt; gunzip -f /home/olaolus/a_29b675.txt.gz; r",
+    "source_file": "benign_archive_logs_r7.log",
+    "event_id": "ac37e45da0ed1dd8"
+  },
+  {
+    "ts": 1796224355.745,
+    "serial": "5315",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -10",
+    "source_file": "benign_uptime_report_r7.log",
+    "event_id": "d7e36210fbb61331"
+  },
+  {
+    "ts": 1796224357.86,
+    "serial": "5345",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r7.log",
+    "event_id": "b723b8ddae71fc9a"
+  },
+  {
+    "ts": 1796224359.912,
+    "serial": "5361",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report 29b675\\n' > /home/olaolus/report_29b675.sh; chmod 705 /home/olaolus/report_29b675.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r7.log",
+    "event_id": "d69508c2f4a74dd5"
+  },
+  {
+    "ts": 1796224361.962,
+    "serial": "5376",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/fstab -o /home/olaolus/dl_29b675.txt; head -3 /home/olaolus/dl_29b675.txt; rm -f /home/olaolus/dl_29",
+    "source_file": "benign_hard_curl_download_r7.log",
+    "event_id": "e885168325ee8d1b"
+  },
+  {
+    "ts": 1796224364.017,
+    "serial": "5391",
+    "label": "benign",
+    "command": "bash -c base64 /etc/fstab; echo 'config backup 29b675' | base64",
+    "source_file": "benign_hard_base64_encode_r7.log",
+    "event_id": "b48dc4d1870dee1e"
+  },
+  {
+    "ts": 1796224366.079,
+    "serial": "5406",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSAyOWI2NzUK | base64 -d > /home/olaolus/dec_29b675.txt; cat /home/olaolus/dec_29b675.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r7.log",
+    "event_id": "634b2287ec0d0ad8"
+  },
+  {
+    "ts": 1796224368.131,
+    "serial": "5421",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(70)))'",
+    "source_file": "benign_hard_python_script_r7.log",
+    "event_id": "5ba337f296cb8ef6"
+  },
+  {
+    "ts": 1796224370.224,
+    "serial": "5439",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r7.log",
+    "event_id": "29ae1c605b89e6f5"
+  },
+  {
+    "ts": 1796224372.301,
+    "serial": "5456",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_29b675.sh; sh /home/olaolus/check_29b675.sh; rm -f /home/olaolus/check_29",
+    "source_file": "benign_hard_sh_script_r7.log",
+    "event_id": "b40aaab4c8ef724f"
+  },
+  {
+    "ts": 1796224374.363,
+    "serial": "5472",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_29b675; echo data > /tmp/build_29b675/out.txt; wc -l /tmp/build_29b675/out.txt; rm -rf /tmp/build_29",
+    "source_file": "benign_hard_tmp_work_r7.log",
+    "event_id": "f985974eb125225e"
+  },
+  {
+    "ts": 1796224376.419,
+    "serial": "5487",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 9); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r7.log",
+    "event_id": "18d0727bfd653013"
+  },
+  {
+    "ts": 1796224378.478,
+    "serial": "5504",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,9p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r7.log",
+    "event_id": "e07389f65e24cf19"
+  },
+  {
+    "ts": 1796224380.522,
+    "serial": "5518",
+    "label": "benign",
+    "command": "bash -c head -9 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r7.log",
+    "event_id": "1cb123bb82cfdf63"
+  },
+  {
+    "ts": 1796224382.575,
+    "serial": "5533",
+    "label": "malicious",
+    "command": "bash -c echo aWQgLXVu | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r7.log",
+    "event_id": "3c510a7b46cf6b29"
+  },
+  {
+    "ts": 1796224384.623,
+    "serial": "5548",
+    "label": "malicious",
+    "command": "bash -c echo 6964202d756e | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r7.log",
+    "event_id": "03691375a9d925c3"
+  },
+  {
+    "ts": 1796224386.673,
+    "serial": "5565",
+    "label": "malicious",
+    "command": "bash -c echo 'nu- di' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r7.log",
+    "event_id": "c62e22ea575362a2"
+  },
+  {
+    "ts": 1796224388.724,
+    "serial": "5580",
+    "label": "malicious",
+    "command": "bash -c printf '\\151\\144\\040\\055\\165\\156' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r7.log",
+    "event_id": "aa1785965be1a090"
+  },
+  {
+    "ts": 1796224390.775,
+    "serial": "5594",
+    "label": "malicious",
+    "command": "bash -c echo aWQgLXVu | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r7.log",
+    "event_id": "e321cdb9dc89a036"
+  },
+  {
+    "ts": 1796224392.834,
+    "serial": "5609",
+    "label": "malicious",
+    "command": "bash -c echo aWQgLXVu > /tmp/.e29b675; base64 -d /tmp/.e29b675 > /tmp/.s29b675.sh; sh /tmp/.s29b675.sh; rm -f /tmp/.e29b675 /tmp",
+    "source_file": "lotl_T1140_b64_file_exec_r7.log",
+    "event_id": "bea5633fe42b7242"
+  },
+  {
+    "ts": 1796224394.887,
+    "serial": "5625",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid -un\\n' > /tmp/src_29b675; curl -s file:///tmp/src_29b675 -o /tmp/.u29b675.sh; chmod +x /tmp/.u29b6",
+    "source_file": "lotl_T1105_curl_hidden_exec_r7.log",
+    "event_id": "21bebbd8eb47587b"
+  },
+  {
+    "ts": 1796224396.944,
+    "serial": "5642",
+    "label": "malicious",
+    "command": "bash -c printf 'id -un\\n' > /tmp/srcp_29b675; python3 -c \"import urllib.request as u; open('/tmp/.p29b675','wb').write(u.urlopen",
+    "source_file": "lotl_T1105_python_download_exec_r7.log",
+    "event_id": "acc71105b07aa1c2"
+  },
+  {
+    "ts": 1796224399.054,
+    "serial": "5666",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"id -un\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r7.log",
+    "event_id": "97d5c8dc5e1deb74"
+  },
+  {
+    "ts": 1796224401.122,
+    "serial": "5681",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"id -un\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r7.log",
+    "event_id": "cbe57431a0531b51"
+  },
+  {
+    "ts": 1796224403.199,
+    "serial": "5696",
+    "label": "malicious",
+    "command": "bash -c echo '*/8 * * * * /tmp/.u29b675.sh' > /tmp/.c29b675; crontab /tmp/.c29b675; crontab -l; crontab -r; rm -f /tmp/.c29b675",
+    "source_file": "lotl_T1053.003_cron_install_r7.log",
+    "event_id": "78c38fef5959f52f"
+  },
+  {
+    "ts": 1796224405.254,
+    "serial": "5712",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.u29b675.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r7.log",
+    "event_id": "29184f07f4ca3805"
+  },
+  {
+    "ts": 1796224407.304,
+    "serial": "5726",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworker29b675; /tmp/.kworker29b675 -c 'id -un'; rm -f /tmp/.kworker29b675",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r7.log",
+    "event_id": "55bb6ab6a37ecdcd"
+  },
+  {
+    "ts": 1796224409.357,
+    "serial": "5742",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; id -un",
+    "source_file": "lotl_T1070.003_history_clear_r7.log",
+    "event_id": "b6a3c1c308ac72fc"
+  },
+  {
+    "ts": 1796224411.407,
+    "serial": "5755",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.r29b675.sh; sh /tmp/.r29b675.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r7.log",
+    "event_id": "dc84b3cbcb5fb485"
+  },
+  {
+    "ts": 1796224413.477,
+    "serial": "5775",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nid -un\\n' > /tmp/.x29b675; chmod 777 /tmp/.x29b675; /tmp/.x29b675; rm -f /tmp/.x29b675",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r7.log",
+    "event_id": "445a064ecc5cb5b8"
+  },
+  {
+    "ts": 1796224415.531,
+    "serial": "5791",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_29b675; cp /bin/ls /tmp/.cache_29b675/ls; /tmp/.cache_29b675/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r7.log",
+    "event_id": "d937f1fe2adbbf29"
+  },
+  {
+    "ts": 1796224417.613,
+    "serial": "5818",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r8.log",
+    "event_id": "8f3fc412b59664d3"
+  },
+  {
+    "ts": 1796224419.662,
+    "serial": "5833",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -18; ps -eo pid,comm,%cpu --sort=-%cpu | head -13",
+    "source_file": "benign_proc_monitor_r8.log",
+    "event_id": "dad93e5b906efa34"
+  },
+  {
+    "ts": 1796224421.943,
+    "serial": "5849",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -13",
+    "source_file": "benign_service_status_r8.log",
+    "event_id": "569ace738626a5ff"
+  },
+  {
+    "ts": 1796224424.003,
+    "serial": "5865",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -8; journalctl -p err -n 40 --no-pager",
+    "source_file": "benign_log_grep_r8.log",
+    "event_id": "a34c0b1e75348a8a"
+  },
+  {
+    "ts": 1796224426.055,
+    "serial": "5880",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -8 2>/dev/null | head",
+    "source_file": "benign_find_logs_r8.log",
+    "event_id": "7a2ef9cb3a21ede5"
+  },
+  {
+    "ts": 1796224428.098,
+    "serial": "5894",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_ef079c.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_ef079c.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r8.log",
+    "event_id": "bf13b505acdba4ac"
+  },
+  {
+    "ts": 1796224430.157,
+    "serial": "5911",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -10",
+    "source_file": "benign_pkg_policy_r8.log",
+    "event_id": "c9960022e5598699"
+  },
+  {
+    "ts": 1796224432.229,
+    "serial": "5933",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r8.log",
+    "event_id": "30c65b682394609f"
+  },
+  {
+    "ts": 1796224434.287,
+    "serial": "5948",
+    "label": "benign",
+    "command": "bash -c last -n 11; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r8.log",
+    "event_id": "69cdb2f8280a09ef"
+  },
+  {
+    "ts": 1796224436.338,
+    "serial": "5962",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/environment; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r8.log",
+    "event_id": "4788969530216ec9"
+  },
+  {
+    "ts": 1796224438.399,
+    "serial": "5978",
+    "label": "benign",
+    "command": "bash -c cp /etc/environment /home/olaolus/a_ef079c.txt; gzip -f /home/olaolus/a_ef079c.txt; gunzip -f /home/olaolus/a_ef079c.txt",
+    "source_file": "benign_archive_logs_r8.log",
+    "event_id": "350bc1d0ce69d9fb"
+  },
+  {
+    "ts": 1796224440.446,
+    "serial": "5998",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -11",
+    "source_file": "benign_uptime_report_r8.log",
+    "event_id": "af21f295c987635b"
+  },
+  {
+    "ts": 1796224442.56,
+    "serial": "6028",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r8.log",
+    "event_id": "1f780931f7edf036"
+  },
+  {
+    "ts": 1796224444.614,
+    "serial": "6042",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report ef079c\\n' > /home/olaolus/report_ef079c.sh; chmod 754 /home/olaolus/report_ef079c.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r8.log",
+    "event_id": "be5ed640f2878d8f"
+  },
+  {
+    "ts": 1796224446.666,
+    "serial": "6057",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/environment -o /home/olaolus/dl_ef079c.txt; head -3 /home/olaolus/dl_ef079c.txt; rm -f /home/olaolus",
+    "source_file": "benign_hard_curl_download_r8.log",
+    "event_id": "a61fb5e72c159816"
+  },
+  {
+    "ts": 1796224448.729,
+    "serial": "6080",
+    "label": "benign",
+    "command": "bash -c base64 /etc/environment; echo 'config backup ef079c' | base64",
+    "source_file": "benign_hard_base64_encode_r8.log",
+    "event_id": "71b12dc644cf4ca5"
+  },
+  {
+    "ts": 1796224450.789,
+    "serial": "6095",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSBlZjA3OWMK | base64 -d > /home/olaolus/dec_ef079c.txt; cat /home/olaolus/dec_ef079c.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r8.log",
+    "event_id": "09141d4ef332e379"
+  },
+  {
+    "ts": 1796224452.838,
+    "serial": "6110",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(80)))'",
+    "source_file": "benign_hard_python_script_r8.log",
+    "event_id": "e004c4eb3e657640"
+  },
+  {
+    "ts": 1796224454.924,
+    "serial": "6128",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r8.log",
+    "event_id": "d11ddecac3aef303"
+  },
+  {
+    "ts": 1796224456.999,
+    "serial": "6145",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_ef079c.sh; sh /home/olaolus/check_ef079c.sh; rm -f /home/olaolus/check_ef",
+    "source_file": "benign_hard_sh_script_r8.log",
+    "event_id": "2b1c9b3504ea8ac3"
+  },
+  {
+    "ts": 1796224459.053,
+    "serial": "6161",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_ef079c; echo data > /tmp/build_ef079c/out.txt; wc -l /tmp/build_ef079c/out.txt; rm -rf /tmp/build_ef",
+    "source_file": "benign_hard_tmp_work_r8.log",
+    "event_id": "11e7a7312543f25a"
+  },
+  {
+    "ts": 1796224461.11,
+    "serial": "6176",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 10); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r8.log",
+    "event_id": "c3d8eeb78e6794ca"
+  },
+  {
+    "ts": 1796224463.167,
+    "serial": "6193",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,10p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r8.log",
+    "event_id": "8d2c2bd8550e6f01"
+  },
+  {
+    "ts": 1796224465.216,
+    "serial": "6207",
+    "label": "benign",
+    "command": "bash -c head -10 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r8.log",
+    "event_id": "56ae8cb47e3d64c0"
+  },
+  {
+    "ts": 1796224467.272,
+    "serial": "6222",
+    "label": "malicious",
+    "command": "bash -c echo ZGF0ZTsgaG9zdG5hbWU= | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r8.log",
+    "event_id": "31d74acc76698c24"
+  },
+  {
+    "ts": 1796224469.326,
+    "serial": "6238",
+    "label": "malicious",
+    "command": "bash -c echo 646174653b20686f73746e616d65 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r8.log",
+    "event_id": "64618e9375e93f8b"
+  },
+  {
+    "ts": 1796224471.378,
+    "serial": "6256",
+    "label": "malicious",
+    "command": "bash -c echo 'emantsoh ;etad' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r8.log",
+    "event_id": "a773f6874b3c5901"
+  },
+  {
+    "ts": 1796224473.428,
+    "serial": "6272",
+    "label": "malicious",
+    "command": "bash -c printf '\\144\\141\\164\\145\\073\\040\\150\\157\\163\\164\\156\\141\\155\\145' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r8.log",
+    "event_id": "24df6395c6b65220"
+  },
+  {
+    "ts": 1796224475.481,
+    "serial": "6287",
+    "label": "malicious",
+    "command": "bash -c echo ZGF0ZTsgaG9zdG5hbWU= | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r8.log",
+    "event_id": "9ff7b5f78c5aa5b6"
+  },
+  {
+    "ts": 1796224477.54,
+    "serial": "6303",
+    "label": "malicious",
+    "command": "bash -c echo ZGF0ZTsgaG9zdG5hbWU= > /tmp/.eef079c; base64 -d /tmp/.eef079c > /tmp/.sef079c.sh; sh /tmp/.sef079c.sh; rm -f /tmp/.",
+    "source_file": "lotl_T1140_b64_file_exec_r8.log",
+    "event_id": "d520b56b19c1fbe2"
+  },
+  {
+    "ts": 1796224479.597,
+    "serial": "6320",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\ndate; hostname\\n' > /tmp/src_ef079c; curl -s file:///tmp/src_ef079c -o /tmp/.uef079c.sh; chmod +x /tm",
+    "source_file": "lotl_T1105_curl_hidden_exec_r8.log",
+    "event_id": "0f961ffa6fe75ff0"
+  },
+  {
+    "ts": 1796224481.659,
+    "serial": "6338",
+    "label": "malicious",
+    "command": "bash -c printf 'date; hostname\\n' > /tmp/srcp_ef079c; python3 -c \"import urllib.request as u; open('/tmp/.pef079c','wb').write(u",
+    "source_file": "lotl_T1105_python_download_exec_r8.log",
+    "event_id": "c4d468ddce7371e3"
+  },
+  {
+    "ts": 1796224483.771,
+    "serial": "6355",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"date; hostname\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r8.log",
+    "event_id": "a42317c3a3a09f66"
+  },
+  {
+    "ts": 1796224485.839,
+    "serial": "6371",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"date; hostname\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r8.log",
+    "event_id": "9ce3896455909b67"
+  },
+  {
+    "ts": 1796224487.921,
+    "serial": "6387",
+    "label": "malicious",
+    "command": "bash -c echo '*/9 * * * * /tmp/.uef079c.sh' > /tmp/.cef079c; crontab /tmp/.cef079c; crontab -l; crontab -r; rm -f /tmp/.cef079c",
+    "source_file": "lotl_T1053.003_cron_install_r8.log",
+    "event_id": "d57c56f1828b562a"
+  },
+  {
+    "ts": 1796224489.977,
+    "serial": "6403",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.uef079c.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r8.log",
+    "event_id": "201c1ea95db93c45"
+  },
+  {
+    "ts": 1796224492.031,
+    "serial": "6417",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkeref079c; /tmp/.kworkeref079c -c 'date; hostname'; rm -f /tmp/.kworkeref079c",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r8.log",
+    "event_id": "9aaadaaa0a77bb35"
+  },
+  {
+    "ts": 1796224494.084,
+    "serial": "6434",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; date; hostname",
+    "source_file": "lotl_T1070.003_history_clear_r8.log",
+    "event_id": "4c7cde3eb0c45589"
+  },
+  {
+    "ts": 1796224496.132,
+    "serial": "6448",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.ref079c.sh; sh /tmp/.ref079c.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r8.log",
+    "event_id": "b47b939dc71abefc"
+  },
+  {
+    "ts": 1796224498.2,
+    "serial": "6476",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\ndate; hostname\\n' > /tmp/.xef079c; chmod 777 /tmp/.xef079c; /tmp/.xef079c; rm -f /tmp/.xef079c",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r8.log",
+    "event_id": "1ee426912c4d850f"
+  },
+  {
+    "ts": 1796224500.253,
+    "serial": "6493",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_ef079c; cp /bin/ls /tmp/.cache_ef079c/ls; /tmp/.cache_ef079c/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r8.log",
+    "event_id": "e48a0304fdc3e771"
+  },
+  {
+    "ts": 1796224502.33,
+    "serial": "6520",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r9.log",
+    "event_id": "4be9c78a826a165b"
+  },
+  {
+    "ts": 1796224504.389,
+    "serial": "6535",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -19; ps -eo pid,comm,%cpu --sort=-%cpu | head -14",
+    "source_file": "benign_proc_monitor_r9.log",
+    "event_id": "9a9a9f95e3e6e96a"
+  },
+  {
+    "ts": 1796224506.669,
+    "serial": "6551",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -14",
+    "source_file": "benign_service_status_r9.log",
+    "event_id": "037035055ba7021d"
+  },
+  {
+    "ts": 1796224508.729,
+    "serial": "6567",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -9; journalctl -p err -n 45 --no-pager",
+    "source_file": "benign_log_grep_r9.log",
+    "event_id": "3ebe5865174d3e17"
+  },
+  {
+    "ts": 1796224510.782,
+    "serial": "6582",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -9 2>/dev/null | head",
+    "source_file": "benign_find_logs_r9.log",
+    "event_id": "bcabf89db87214d7"
+  },
+  {
+    "ts": 1796224512.832,
+    "serial": "6596",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_e26747.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_e26747.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r9.log",
+    "event_id": "9e924121da55f5b6"
+  },
+  {
+    "ts": 1796224514.885,
+    "serial": "6613",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -11",
+    "source_file": "benign_pkg_policy_r9.log",
+    "event_id": "0322e2e863e377ae"
+  },
+  {
+    "ts": 1796224516.955,
+    "serial": "6635",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r9.log",
+    "event_id": "f024537569d4cd2c"
+  },
+  {
+    "ts": 1796224519.008,
+    "serial": "6650",
+    "label": "benign",
+    "command": "bash -c last -n 12; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r9.log",
+    "event_id": "a832edac897faf23"
+  },
+  {
+    "ts": 1796224521.053,
+    "serial": "6664",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/host.conf; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r9.log",
+    "event_id": "13c3b8d0c39e1976"
+  },
+  {
+    "ts": 1796224523.105,
+    "serial": "6680",
+    "label": "benign",
+    "command": "bash -c cp /etc/host.conf /home/olaolus/a_e26747.txt; gzip -f /home/olaolus/a_e26747.txt; gunzip -f /home/olaolus/a_e26747.txt.g",
+    "source_file": "benign_archive_logs_r9.log",
+    "event_id": "9749e601207e2ab9"
+  },
+  {
+    "ts": 1796224525.158,
+    "serial": "6700",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -12",
+    "source_file": "benign_uptime_report_r9.log",
+    "event_id": "3336145da3da981c"
+  },
+  {
+    "ts": 1796224527.272,
+    "serial": "6730",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r9.log",
+    "event_id": "5dd4c4538e9040f8"
+  },
+  {
+    "ts": 1796224529.32,
+    "serial": "6744",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report e26747\\n' > /home/olaolus/report_e26747.sh; chmod 715 /home/olaolus/report_e26747.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r9.log",
+    "event_id": "5a4b5b7a39670780"
+  },
+  {
+    "ts": 1796224531.373,
+    "serial": "6759",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/host.conf -o /home/olaolus/dl_e26747.txt; head -3 /home/olaolus/dl_e26747.txt; rm -f /home/olaolus/d",
+    "source_file": "benign_hard_curl_download_r9.log",
+    "event_id": "5b9a53162ed695f4"
+  },
+  {
+    "ts": 1796224533.435,
+    "serial": "6774",
+    "label": "benign",
+    "command": "bash -c base64 /etc/host.conf; echo 'config backup e26747' | base64",
+    "source_file": "benign_hard_base64_encode_r9.log",
+    "event_id": "c5959dfb19b97468"
+  },
+  {
+    "ts": 1796224535.49,
+    "serial": "6789",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSBlMjY3NDcK | base64 -d > /home/olaolus/dec_e26747.txt; cat /home/olaolus/dec_e26747.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r9.log",
+    "event_id": "bf2d5b7502f6be27"
+  },
+  {
+    "ts": 1796224537.543,
+    "serial": "6804",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(90)))'",
+    "source_file": "benign_hard_python_script_r9.log",
+    "event_id": "f6c6b27dac0a35b7"
+  },
+  {
+    "ts": 1796224539.636,
+    "serial": "6822",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r9.log",
+    "event_id": "1e6b374536887ff5"
+  },
+  {
+    "ts": 1796224541.709,
+    "serial": "6839",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_e26747.sh; sh /home/olaolus/check_e26747.sh; rm -f /home/olaolus/check_e2",
+    "source_file": "benign_hard_sh_script_r9.log",
+    "event_id": "793cb3c7a542c9fa"
+  },
+  {
+    "ts": 1796224543.759,
+    "serial": "6855",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_e26747; echo data > /tmp/build_e26747/out.txt; wc -l /tmp/build_e26747/out.txt; rm -rf /tmp/build_e2",
+    "source_file": "benign_hard_tmp_work_r9.log",
+    "event_id": "b63644d5313f0e96"
+  },
+  {
+    "ts": 1796224545.807,
+    "serial": "6870",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 11); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r9.log",
+    "event_id": "d1fcdcf1cfd654fc"
+  },
+  {
+    "ts": 1796224547.86,
+    "serial": "6895",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,11p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r9.log",
+    "event_id": "396828276416df99"
+  },
+  {
+    "ts": 1796224549.908,
+    "serial": "6909",
+    "label": "benign",
+    "command": "bash -c head -11 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r9.log",
+    "event_id": "687057d549f3db27"
+  },
+  {
+    "ts": 1796224551.962,
+    "serial": "6924",
+    "label": "malicious",
+    "command": "bash -c echo dXB0aW1l | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r9.log",
+    "event_id": "28f8dff4f312d18d"
+  },
+  {
+    "ts": 1796224554.016,
+    "serial": "6939",
+    "label": "malicious",
+    "command": "bash -c echo 757074696d65 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r9.log",
+    "event_id": "f7dec6faca6eac8e"
+  },
+  {
+    "ts": 1796224556.066,
+    "serial": "6956",
+    "label": "malicious",
+    "command": "bash -c echo 'emitpu' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r9.log",
+    "event_id": "922377b94851b818"
+  },
+  {
+    "ts": 1796224558.119,
+    "serial": "6971",
+    "label": "malicious",
+    "command": "bash -c printf '\\165\\160\\164\\151\\155\\145' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r9.log",
+    "event_id": "5e804a852512e64f"
+  },
+  {
+    "ts": 1796224560.166,
+    "serial": "6985",
+    "label": "malicious",
+    "command": "bash -c echo dXB0aW1l | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r9.log",
+    "event_id": "897563f051ef9a98"
+  },
+  {
+    "ts": 1796224562.226,
+    "serial": "7000",
+    "label": "malicious",
+    "command": "bash -c echo dXB0aW1l > /tmp/.ee26747; base64 -d /tmp/.ee26747 > /tmp/.se26747.sh; sh /tmp/.se26747.sh; rm -f /tmp/.ee26747 /tmp",
+    "source_file": "lotl_T1140_b64_file_exec_r9.log",
+    "event_id": "55ec1fa327b4fb63"
+  },
+  {
+    "ts": 1796224564.28,
+    "serial": "7016",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuptime\\n' > /tmp/src_e26747; curl -s file:///tmp/src_e26747 -o /tmp/.ue26747.sh; chmod +x /tmp/.ue267",
+    "source_file": "lotl_T1105_curl_hidden_exec_r9.log",
+    "event_id": "22a7c2cb8d455c36"
+  },
+  {
+    "ts": 1796224566.354,
+    "serial": "7033",
+    "label": "malicious",
+    "command": "bash -c printf 'uptime\\n' > /tmp/srcp_e26747; python3 -c \"import urllib.request as u; open('/tmp/.pe26747','wb').write(u.urlopen",
+    "source_file": "lotl_T1105_python_download_exec_r9.log",
+    "event_id": "4f1ad8d67b9784ef"
+  },
+  {
+    "ts": 1796224568.462,
+    "serial": "7049",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"uptime\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r9.log",
+    "event_id": "340a062266617315"
+  },
+  {
+    "ts": 1796224570.523,
+    "serial": "7064",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"uptime\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r9.log",
+    "event_id": "7b38318e25db243f"
+  },
+  {
+    "ts": 1796224572.595,
+    "serial": "7079",
+    "label": "malicious",
+    "command": "bash -c echo '*/10 * * * * /tmp/.ue26747.sh' > /tmp/.ce26747; crontab /tmp/.ce26747; crontab -l; crontab -r; rm -f /tmp/.ce26747",
+    "source_file": "lotl_T1053.003_cron_install_r9.log",
+    "event_id": "9eefc5164ca643e1"
+  },
+  {
+    "ts": 1796224574.643,
+    "serial": "7095",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.ue26747.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r9.log",
+    "event_id": "64c009b47a066d80"
+  },
+  {
+    "ts": 1796224576.687,
+    "serial": "7109",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworkere26747; /tmp/.kworkere26747 -c 'uptime'; rm -f /tmp/.kworkere26747",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r9.log",
+    "event_id": "91273d29c7d8a2d6"
+  },
+  {
+    "ts": 1796224578.744,
+    "serial": "7125",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; uptime",
+    "source_file": "lotl_T1070.003_history_clear_r9.log",
+    "event_id": "f991e28cd93d97f7"
+  },
+  {
+    "ts": 1796224580.792,
+    "serial": "7138",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.re26747.sh; sh /tmp/.re26747.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r9.log",
+    "event_id": "a69880a7d89bb61b"
+  },
+  {
+    "ts": 1796224582.863,
+    "serial": "7158",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nuptime\\n' > /tmp/.xe26747; chmod 777 /tmp/.xe26747; /tmp/.xe26747; rm -f /tmp/.xe26747",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r9.log",
+    "event_id": "707ac1f72a828fd3"
+  },
+  {
+    "ts": 1796224584.912,
+    "serial": "7174",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_e26747; cp /bin/ls /tmp/.cache_e26747/ls; /tmp/.cache_e26747/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r9.log",
+    "event_id": "9c11ab9aff40f4e8"
+  },
+  {
+    "ts": 1796224586.988,
+    "serial": "7201",
+    "label": "benign",
+    "command": "bash -c df -h; du -sh /var/log 2>/dev/null; free -m",
+    "source_file": "benign_disk_usage_r10.log",
+    "event_id": "cb61a5cbf2c80017"
+  },
+  {
+    "ts": 1796224589.04,
+    "serial": "7216",
+    "label": "benign",
+    "command": "bash -c top -bn1 | head -20; ps -eo pid,comm,%cpu --sort=-%cpu | head -15",
+    "source_file": "benign_proc_monitor_r10.log",
+    "event_id": "91b364b38a43fbde"
+  },
+  {
+    "ts": 1796224591.327,
+    "serial": "7232",
+    "label": "benign",
+    "command": "bash -c systemctl status ssh --no-pager | head -5; systemctl list-units --type=service --no-pager | head -15",
+    "source_file": "benign_service_status_r10.log",
+    "event_id": "502338899767c08b"
+  },
+  {
+    "ts": 1796224593.395,
+    "serial": "7248",
+    "label": "benign",
+    "command": "bash -c grep -i error /var/log/syslog 2>/dev/null | tail -10; journalctl -p err -n 50 --no-pager",
+    "source_file": "benign_log_grep_r10.log",
+    "event_id": "03e947a7bbc9b534"
+  },
+  {
+    "ts": 1796224595.448,
+    "serial": "7263",
+    "label": "benign",
+    "command": "bash -c find /var/log -name '*.log' -mtime -10 2>/dev/null | head",
+    "source_file": "benign_find_logs_r10.log",
+    "event_id": "40025e480f5b98fa"
+  },
+  {
+    "ts": 1796224597.5,
+    "serial": "7285",
+    "label": "benign",
+    "command": "bash -c tar -czf /home/olaolus/bk_1cd32a.tar.gz /etc/hostname /etc/hosts 2>/dev/null; ls -lh /home/olaolus/bk_1cd32a.tar.gz; rm ",
+    "source_file": "benign_backup_tar_r10.log",
+    "event_id": "1e79e587bac51208"
+  },
+  {
+    "ts": 1796224599.557,
+    "serial": "7302",
+    "label": "benign",
+    "command": "bash -c apt-cache policy openssh-server | head -5; dpkg -s coreutils | head -12",
+    "source_file": "benign_pkg_policy_r10.log",
+    "event_id": "e6b22f6cd164a084"
+  },
+  {
+    "ts": 1796224601.63,
+    "serial": "7324",
+    "label": "benign",
+    "command": "bash -c ping -c 1 127.0.0.1; ss -s; ip route",
+    "source_file": "benign_net_diag_r10.log",
+    "event_id": "48480ccd39f0a2a0"
+  },
+  {
+    "ts": 1796224603.687,
+    "serial": "7339",
+    "label": "benign",
+    "command": "bash -c last -n 13; lastlog 2>/dev/null | head -5; getent group sudo",
+    "source_file": "benign_user_audit_r10.log",
+    "event_id": "5bf0bc3b438c60d2"
+  },
+  {
+    "ts": 1796224605.738,
+    "serial": "7353",
+    "label": "benign",
+    "command": "bash -c ls -la /etc/ssh/ | head; stat /etc/nsswitch.conf; chmod 644 /home/olaolus/.profile",
+    "source_file": "benign_file_perms_r10.log",
+    "event_id": "204541101cfefc44"
+  },
+  {
+    "ts": 1796224607.796,
+    "serial": "7369",
+    "label": "benign",
+    "command": "bash -c cp /etc/nsswitch.conf /home/olaolus/a_1cd32a.txt; gzip -f /home/olaolus/a_1cd32a.txt; gunzip -f /home/olaolus/a_1cd32a.t",
+    "source_file": "benign_archive_logs_r10.log",
+    "event_id": "5effcd5d230d0c11"
+  },
+  {
+    "ts": 1796224609.855,
+    "serial": "7389",
+    "label": "benign",
+    "command": "bash -c uptime; who; hostnamectl 2>/dev/null | head -13",
+    "source_file": "benign_uptime_report_r10.log",
+    "event_id": "33d0ce3ad79b4d40"
+  },
+  {
+    "ts": 1796224611.969,
+    "serial": "7419",
+    "label": "benign",
+    "command": "bash -c crontab -l 2>/dev/null; cat /etc/crontab",
+    "source_file": "benign_hard_crontab_list_r10.log",
+    "event_id": "7e1f65d88922c44a"
+  },
+  {
+    "ts": 1796224614.017,
+    "serial": "7433",
+    "label": "benign",
+    "command": "bash -c printf '#!/bin/sh\\necho report 1cd32a\\n' > /home/olaolus/report_1cd32a.sh; chmod 745 /home/olaolus/report_1cd32a.sh; /ho",
+    "source_file": "benign_hard_chmod_script_r10.log",
+    "event_id": "e75c99b688ab8538"
+  },
+  {
+    "ts": 1796224616.071,
+    "serial": "7448",
+    "label": "benign",
+    "command": "bash -c curl -s file:///etc/nsswitch.conf -o /home/olaolus/dl_1cd32a.txt; head -3 /home/olaolus/dl_1cd32a.txt; rm -f /home/olaol",
+    "source_file": "benign_hard_curl_download_r10.log",
+    "event_id": "ca4d6465f6acde1b"
+  },
+  {
+    "ts": 1796224618.135,
+    "serial": "7463",
+    "label": "benign",
+    "command": "bash -c base64 /etc/nsswitch.conf; echo 'config backup 1cd32a' | base64",
+    "source_file": "benign_hard_base64_encode_r10.log",
+    "event_id": "c67f2565af36c819"
+  },
+  {
+    "ts": 1796224620.194,
+    "serial": "7478",
+    "label": "benign",
+    "command": "bash -c echo bm90ZSAxY2QzMmEK | base64 -d > /home/olaolus/dec_1cd32a.txt; cat /home/olaolus/dec_1cd32a.txt; rm -f /home/olaolus/",
+    "source_file": "benign_hard_base64_decode_file_r10.log",
+    "event_id": "9a6db91d1ddb88ce"
+  },
+  {
+    "ts": 1796224622.253,
+    "serial": "7503",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import platform; print(platform.platform())'; python3 -c 'print(sum(range(100)))'",
+    "source_file": "benign_hard_python_script_r10.log",
+    "event_id": "39137f3a3332cd7b"
+  },
+  {
+    "ts": 1796224624.347,
+    "serial": "7521",
+    "label": "benign",
+    "command": "bash -c python3 -c 'import subprocess; print(subprocess.check_output([\"uptime\"]).decode())'",
+    "source_file": "benign_hard_python_subprocess_r10.log",
+    "event_id": "6936b9df4d50d13e"
+  },
+  {
+    "ts": 1796224626.431,
+    "serial": "7538",
+    "label": "benign",
+    "command": "bash -c printf 'df -h\\nuptime\\n' > /home/olaolus/check_1cd32a.sh; sh /home/olaolus/check_1cd32a.sh; rm -f /home/olaolus/check_1c",
+    "source_file": "benign_hard_sh_script_r10.log",
+    "event_id": "d76b26da0979f1fa"
+  },
+  {
+    "ts": 1796224628.485,
+    "serial": "7554",
+    "label": "benign",
+    "command": "bash -c mkdir -p /tmp/build_1cd32a; echo data > /tmp/build_1cd32a/out.txt; wc -l /tmp/build_1cd32a/out.txt; rm -rf /tmp/build_1c",
+    "source_file": "benign_hard_tmp_work_r10.log",
+    "event_id": "20263da6ac9532b7"
+  },
+  {
+    "ts": 1796224630.543,
+    "serial": "7569",
+    "label": "benign",
+    "command": "bash -c bash -c 'for i in $(seq 1 12); do echo $i; done'; sh -c 'date; uptime'",
+    "source_file": "benign_hard_nested_shell_r10.log",
+    "event_id": "8f1381e7137e7831"
+  },
+  {
+    "ts": 1796224632.606,
+    "serial": "7586",
+    "label": "benign",
+    "command": "bash -c awk -F: '$3>=1000{print $1}' /etc/passwd; sed -n '1,12p' /etc/hosts",
+    "source_file": "benign_hard_sed_awk_r10.log",
+    "event_id": "85b52ba9644d3437"
+  },
+  {
+    "ts": 1796224634.664,
+    "serial": "7600",
+    "label": "benign",
+    "command": "bash -c head -12 /home/olaolus/.profile; ls -la /home/olaolus | head",
+    "source_file": "benign_hard_hidden_config_read_r10.log",
+    "event_id": "a514f584f6254422"
+  },
+  {
+    "ts": 1796224636.718,
+    "serial": "7615",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1pOyBpZCAtZw== | base64 --decode | sh",
+    "source_file": "lotl_T1140_b64decode_sh_r10.log",
+    "event_id": "f7fe48df4f9f3bf1"
+  },
+  {
+    "ts": 1796224638.776,
+    "serial": "7631",
+    "label": "malicious",
+    "command": "bash -c echo 77686f616d693b206964202d67 | xxd -r -p | bash",
+    "source_file": "lotl_T1027_hex_xxd_bash_r10.log",
+    "event_id": "8116b16aaecb723f"
+  },
+  {
+    "ts": 1796224640.826,
+    "serial": "7649",
+    "label": "malicious",
+    "command": "bash -c echo 'g- di ;imaohw' | rev | bash",
+    "source_file": "lotl_T1027_rev_bash_r10.log",
+    "event_id": "e4fcf9fb4c58c978"
+  },
+  {
+    "ts": 1796224642.882,
+    "serial": "7665",
+    "label": "malicious",
+    "command": "bash -c printf '\\167\\150\\157\\141\\155\\151\\073\\040\\151\\144\\040\\055\\147' | bash",
+    "source_file": "lotl_T1027_printf_octal_bash_r10.log",
+    "event_id": "d791ec4ece62b6b3"
+  },
+  {
+    "ts": 1796224644.941,
+    "serial": "7680",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1pOyBpZCAtZw== | openssl base64 -d | bash",
+    "source_file": "lotl_T1140_openssl_b64_bash_r10.log",
+    "event_id": "f0e686c6c1a10e58"
+  },
+  {
+    "ts": 1796224646.996,
+    "serial": "7696",
+    "label": "malicious",
+    "command": "bash -c echo d2hvYW1pOyBpZCAtZw== > /tmp/.e1cd32a; base64 -d /tmp/.e1cd32a > /tmp/.s1cd32a.sh; sh /tmp/.s1cd32a.sh; rm -f /tmp/.",
+    "source_file": "lotl_T1140_b64_file_exec_r10.log",
+    "event_id": "5d7046088c643458"
+  },
+  {
+    "ts": 1796224649.059,
+    "serial": "7721",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nwhoami; id -g\\n' > /tmp/src_1cd32a; curl -s file:///tmp/src_1cd32a -o /tmp/.u1cd32a.sh; chmod +x /tmp",
+    "source_file": "lotl_T1105_curl_hidden_exec_r10.log",
+    "event_id": "2ffab428b8bf69e5"
+  },
+  {
+    "ts": 1796224651.123,
+    "serial": "7739",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami; id -g\\n' > /tmp/srcp_1cd32a; python3 -c \"import urllib.request as u; open('/tmp/.p1cd32a','wb').write(u.",
+    "source_file": "lotl_T1105_python_download_exec_r10.log",
+    "event_id": "4f97840328ee94b7"
+  },
+  {
+    "ts": 1796224653.23,
+    "serial": "7756",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import os; os.system(\"whoami; id -g\")'",
+    "source_file": "lotl_T1059.006_python_os_system_r10.log",
+    "event_id": "538dccec44e4d3ad"
+  },
+  {
+    "ts": 1796224655.301,
+    "serial": "7772",
+    "label": "malicious",
+    "command": "bash -c python3 -c 'import subprocess; subprocess.run([\"/bin/sh\",\"-c\",\"whoami; id -g\"])'",
+    "source_file": "lotl_T1059.006_python_subprocess_sh_r10.log",
+    "event_id": "24102894b15e05d6"
+  },
+  {
+    "ts": 1796224657.379,
+    "serial": "7788",
+    "label": "malicious",
+    "command": "bash -c echo '*/11 * * * * /tmp/.u1cd32a.sh' > /tmp/.c1cd32a; crontab /tmp/.c1cd32a; crontab -l; crontab -r; rm -f /tmp/.c1cd32a",
+    "source_file": "lotl_T1053.003_cron_install_r10.log",
+    "event_id": "8e51fb1c6746f36b"
+  },
+  {
+    "ts": 1796224659.436,
+    "serial": "7804",
+    "label": "malicious",
+    "command": "bash -c echo '/tmp/.u1cd32a.sh &' >> /home/olaolus/.bashrc; tail -1 /home/olaolus/.bashrc; cp /home/olaolus/.lotl_bashrc.bak /ho",
+    "source_file": "lotl_T1546.004_bashrc_persist_r10.log",
+    "event_id": "275898d82191ac6d"
+  },
+  {
+    "ts": 1796224661.485,
+    "serial": "7818",
+    "label": "malicious",
+    "command": "bash -c cp /bin/sh /tmp/.kworker1cd32a; /tmp/.kworker1cd32a -c 'whoami; id -g'; rm -f /tmp/.kworker1cd32a",
+    "source_file": "lotl_T1036.005_masquerade_kworker_r10.log",
+    "event_id": "2b9a78bee2fe9f9f"
+  },
+  {
+    "ts": 1796224663.537,
+    "serial": "7835",
+    "label": "malicious",
+    "command": "bash -c unset HISTFILE; history -c; export HISTFILE=/dev/null; whoami; id -g",
+    "source_file": "lotl_T1070.003_history_clear_r10.log",
+    "event_id": "cce9640c8cb53d9d"
+  },
+  {
+    "ts": 1796224665.591,
+    "serial": "7849",
+    "label": "malicious",
+    "command": "bash -c printf 'whoami\\nid\\nuname -a\\nhostname\\ncat /etc/passwd\\nps aux\\n' > /tmp/.r1cd32a.sh; sh /tmp/.r1cd32a.sh > /dev/null; ",
+    "source_file": "lotl_T1082_discovery_script_r10.log",
+    "event_id": "cd852a0cf4683fef"
+  },
+  {
+    "ts": 1796224667.658,
+    "serial": "7869",
+    "label": "malicious",
+    "command": "bash -c printf '#!/bin/sh\\nwhoami; id -g\\n' > /tmp/.x1cd32a; chmod 777 /tmp/.x1cd32a; /tmp/.x1cd32a; rm -f /tmp/.x1cd32a",
+    "source_file": "lotl_T1222.002_chmod_hidden_exec_r10.log",
+    "event_id": "c5516b336dd00a23"
+  },
+  {
+    "ts": 1796224669.72,
+    "serial": "7886",
+    "label": "malicious",
+    "command": "bash -c mkdir -p /tmp/.cache_1cd32a; cp /bin/ls /tmp/.cache_1cd32a/ls; /tmp/.cache_1cd32a/ls /etc > /dev/null; rm -rf /tmp/.cach",
+    "source_file": "lotl_T1564.001_hidden_dir_exec_r10.log",
+    "event_id": "1f55897ab621d415"
+  }
+]
