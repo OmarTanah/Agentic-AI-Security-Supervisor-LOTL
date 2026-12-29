@@ -17,6 +17,11 @@ The two demos use synthetic inputs and a scripted always-benign proposal. They d
 - [Download/View the Research Paper](docs/research_paper.pdf)
 - [Download the Seminar Presentation (PPTX)](docs/seminar1_presentation.pptx)
 
+## 🔬 Technical Documentation
+- [Diagnostic Chain](DIAGNOSTIC_CHAIN.md) — five LLM-layer defects found and fixed, with the raw `stop_reason` / `validation_issues` evidence
+- [Pilot Methodology](PILOT_METHODOLOGY.md) — dataset, selected replay procedure, metric definitions, and abstention-vs-F1 framing
+- [Session Handoff](SESSION_HANDOFF.md)
+
 ## 🏗️ Architecture
 *(The following diagrams illustrate the target architecture for the completed project)*
 
@@ -108,6 +113,14 @@ Do not expose Flask development servers publicly. Start a single non-preloaded w
 ## Platform support
 - **Linux:** everything, including `wazuh_forwarder.py` and the Wazuh Manager.
 - **Windows (not verified in this build):** the webhook, the agent, the dashboard, `scripts/evaluate.py` and the tests. The forwarder and Wazuh Manager run on Linux only. On Windows activate the environment with `.venv\Scripts\Activate.ps1` and keep the settings in the `.env` file.
+
+## Known limitations
+
+- **`evaluate.py` runs with empty history.** `scripts/evaluate.py::_build_alert` passes only `command` and `user`; it never persists events into the store. Every evaluated case has zero user history, so `get_user_baseline` reports `total_commands=0` and `is_routine` never fires.
+- **No process context in `evaluate.py` alerts.** `_build_alert` does not populate `process`, so `get_process_tree` returns `source:"none"`. Process-tree-aware evaluation must feed real auditd records through `ProcessTracker.observe`/`context_for` and `normalize()` before invoking `run_agent()`.
+- **Prompt-based classification is fragile.** The agent uses plain `model.invoke(messages)` with a JSON-producing prompt; there is no `with_structured_output()`. Multiple prompt/normaliser fixes were required (see `DIAGNOSTIC_CHAIN.md`).
+- **Groq free tier is 10 RPM / 100 RPD** for `openai/gpt-oss-120b` (confirmed from the Groq API logs, not older docs). Gemini `gemini-3.5-flash-lite` is 15 RPM / 500 RPD. Both free tiers exhibit intermittent `APIConnectionError` / `GoogleAPIError` on large prompts due to queueing; a 3-attempt retry with 8s sleep is in `thought_node`.
+- **Pilot result (20 cases, single-day single-user corpus):** precision 1.00, recall 0.80, F1 0.889 on 10 definitive verdicts; coverage 50%, abstention 45%. See `PILOT_METHODOLOGY.md` and `DIAGNOSTIC_CHAIN.md`.
 
 ## 👥 Team
 - **Omar Tanah**

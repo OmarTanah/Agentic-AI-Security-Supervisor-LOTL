@@ -31,3 +31,12 @@ Before saying you are done:
 1. Run `pytest tests -v`
 2. Run `python -m src.layer2.agent` with the mock event in `tests/fixtures/mock_event.json`
 3. Show me the full output.
+
+## Environment gotchas
+
+- Always invoke the venv interpreter explicitly: `.venv/bin/python ...`. Do not rely on `python` on PATH.
+- `.env` is loaded with `load_dotenv(override=False)` — shell-exported variables shadow `.env`. Before an evaluation run, `unset ARIA_GROQ_MODEL ARIA_GEMINI_MODEL` and confirm with `get_model_names()`. To force a single provider, `export GROQ_API_KEY=""` (the empty string is truthy for `.env` precedence purposes; `unset` would let `load_dotenv` reload it).
+- Evaluation runs must set `ARIA_DB_PATH` to a non-production file (`data/pilot/pilot_audit.db` or a temp path). Delete any pre-existing file first.
+- `/tmp` is `tmpfs` on Lubuntu — files in `/tmp` are lost on reboot. Pilot data and results live in `data/pilot/`.
+- Temporary diagnostic `print()` statements in `graph.py` are noted in `SESSION_HANDOFF.md` under "temporary prints" and must be removed before commit unless explicitly noted.
+- Layer 2 provider retries: `thought_node` retries each LLM call up to 3 times with an 8s sleep. Do not remove the `provider_rate_limit` classification on final failure — a test asserts it.
