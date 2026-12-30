@@ -14,6 +14,7 @@ __pycache__/
 *.sqlite
 *.sqlite3
 data/*.db
+data/cvaf/cvaf_ingest.json
 
 # Environment variables (Secrets)
 .env
