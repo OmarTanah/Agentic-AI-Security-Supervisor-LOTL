@@ -84,3 +84,10 @@ The pilot result above is already a defensible seminar number. Do not spend more
 - `scripts/cvaf_runner.py` mirrors `pilot_runner.py` metric definitions
 - Ingest (78,947 rows, 30 MB) is gitignored; reproducible via
   `scripts/build_cvaf_subset.py` + Zenodo DOI
+
+## GitHub PDF viewer note
+GitHub's inline PDF viewer and "Download raw file" fetch from
+raw.githubusercontent.com / objects.githubusercontent.com. On some networks
+these are blocked (TLS reset) even though git push/pull to github.com works.
+Symptom: "Unable to render code block" + download failing. Workaround: VPN,
+or jsDelivr: https://cdn.jsdelivr.net/gh/OmarTanah/Agentic-AI-Security-Supervisor-LOTL@main/docs/research_paper.pdf
