@@ -1,0 +1,57 @@
+ingest: 78947 rows saved
+ingest elapsed: 35.2s
+events rows: 78947
+user 1004: 43 rows
+user 1005: 382 rows
+user 1006: 779 rows
+models: ['groq:openai/gpt-oss-120b', 'gemini:gemini-3.5-flash-lite']
+[1/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=malicious stop=validated issues=[]
+[2/30] bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGIN -> verdict=malicious stop=validated issues=[]
+[3/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=malicious stop=validated issues=[]
+[4/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[5/30] bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGIN -> verdict=malicious stop=validated issues=[]
+[6/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['opposed_support']
+[7/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['opposed_support']
+[8/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['missing_tool_evidence']
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+Wazuh Indexer unavailable (SSLError); using the local SQLite history
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+[9/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=malicious stop=validated issues=[]
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+[10/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[11/30] bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGIN -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[12/30] cat /proc/self/loginuid -> verdict=benign stop=validated issues=[]
+[13/30] du -sh /home/bob -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[14/30] sleep 1 -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[15/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=invalid_response issues=[]
+[16/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['unknown_evidence', 'missing_tool_evidence']
+[17/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=malicious stop=validated issues=[]
+[18/30] tree /etc -L 1 -> verdict=investigate stop=review issues=['missing_tool_evidence']
+[19/30] /usr/bin/dpkg --status-fd 41 --no-triggers --force-depends - -> verdict=benign stop=validated issues=[]
+[20/30] perl -e @pwd = getpwnam("man"); $) = $( = $pwd[3]; $> = $< = -> verdict=investigate stop=review issues=['opposed_support']
+[21/30] /usr/bin/dpkg --print-foreign-architectures -> verdict=benign stop=validated issues=[]
+[22/30] /usr/bin/python3 /usr/lib/update-notifier/apt-check --human- -> verdict=benign stop=validated issues=[]
+[23/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['opposed_support']
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+[24/30] cat /proc/self/loginuid -> verdict=benign stop=validated issues=[]
+[25/30] sudo systemctl status ssh --no-pager -> verdict=benign stop=validated issues=[]
+[26/30] sudo systemctl status ssh --no-pager -> verdict=benign stop=validated issues=[]
+[27/30] sudo -l -> verdict=benign stop=validated issues=[]
+[28/30] sudo -l -> verdict=benign stop=validated issues=[]
+provider unavailable attempt 1 (PermissionDeniedError): Error code: 403 - {'error': {'message': 'Forbidden'}}
+[29/30] bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGIN -> verdict=malicious stop=validated issues=[]
+[30/30] bash -c bash -c echo\ CVAF_SES=\$\(cat\ /proc/self/sessionid -> verdict=investigate stop=review issues=['missing_tool_evidence']
+
+metric                 value
+TP                     7
+TN                     9
+FP                     0
+FN                     0
+unresolved             14
+precision              1.0000
+recall                 1.0000
+f1                     1.0000
+coverage               0.5333
+abstention_rate        0.4667
+benign_on_malicious    0.6000

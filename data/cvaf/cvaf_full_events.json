@@ -1,0 +1,1252 @@
+[
+  {
+    "event_id": "71f8af68aa17271e",
+    "timestamp": 1792240520.329,
+    "ts": 1792240520.329,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_6876\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_6876",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_6876\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_6876",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "3681",
+    "process": {
+      "pid": 2440,
+      "ppid": 2439,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 2439,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 2378,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "5774050046be1d9a",
+    "timestamp": 1792240575.473,
+    "ts": 1792240575.473,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "command_clean": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "source": "auditd",
+    "severity": "medium",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "7295",
+    "process": {
+      "pid": 4056,
+      "ppid": 4055,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 4055,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 4009,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "b60a2331374e4d5f",
+    "timestamp": 1792240591.433,
+    "ts": 1792240591.433,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_1326\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_1326",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_1326\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_1326",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "8722",
+    "process": {
+      "pid": 4692,
+      "ppid": 4691,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 4691,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 4645,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "600209a89ed7dc6f",
+    "timestamp": 1792240598.629,
+    "ts": 1792240598.629,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup555:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup555",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup555:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup555",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "9540",
+    "process": {
+      "pid": 5060,
+      "ppid": 5059,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 5059,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 5013,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "0dce6380b55dbf3f",
+    "timestamp": 1792240608.877,
+    "ts": 1792240608.877,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "command_clean": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "source": "auditd",
+    "severity": "medium",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "10347",
+    "process": {
+      "pid": 5428,
+      "ppid": 5427,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 5427,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 5381,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "d18b705f88e73ac7",
+    "timestamp": 1792240634.162,
+    "ts": 1792240634.162,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ whoami\\;\\ sleep\\ 1\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ uname\\ -a\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\ ",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ whoami\\;\\ sleep\\ 1\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ uname\\ -a\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "12193",
+    "process": {
+      "pid": 6167,
+      "ppid": 6166,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 6166,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 6120,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "5747a5266a1b9822",
+    "timestamp": 1792240652.65,
+    "ts": 1792240652.65,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\ whoami\\;\\ sleep\\ 1\\;\\ ",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\ whoami\\;\\ sleep\\ 1\\;\\",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "13037",
+    "process": {
+      "pid": 6508,
+      "ppid": 6507,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 6507,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 6453,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "0b065ae045a91cbf",
+    "timestamp": 1792240667.77,
+    "ts": 1792240667.77,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup313:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup313",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup313:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup313",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "13795",
+    "process": {
+      "pid": 6834,
+      "ppid": 6833,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 6833,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 6779,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "67d970691bd6bfab",
+    "timestamp": 1792240697.367,
+    "ts": 1792240697.367,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "15336",
+    "process": {
+      "pid": 7442,
+      "ppid": 7441,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 7441,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7387,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "751bf376a4ad22b0",
+    "timestamp": 1792240704.767,
+    "ts": 1792240704.767,
+    "host": "victim",
+    "user": "1004",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ du\\ -sh\\ ~\\;\\ sleep\\ \\$\\(\\(RANDOM\\ %\\ 3\\ +\\ 1\\)\\)\\;\\ ",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ du\\ -sh\\ ~\\;\\ sleep\\ \\$\\(\\(RANDOM\\ %\\ 3\\ +\\ 1\\)\\)\\;\\",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "16278",
+    "process": {
+      "pid": 7821,
+      "ppid": 7820,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1004",
+      "auid": "1004",
+      "chain": [
+        {
+          "pid": 7820,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7766,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "c0889ba8ee226c6b",
+    "timestamp": 1792240704.835,
+    "ts": 1792240704.835,
+    "host": "victim",
+    "user": "1004",
+    "binary": "bash",
+    "command_raw": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); du -sh ~; sleep $((RANDOM % 3 + 1)); ",
+    "command_clean": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); du -sh ~; sleep $((RANDOM % 3 + 1));",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "16279",
+    "process": {
+      "pid": 7821,
+      "ppid": 7820,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1004",
+      "auid": "1004",
+      "chain": [
+        {
+          "pid": 7820,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7766,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "1f687659da2d6d35",
+    "timestamp": 1792240704.835,
+    "ts": 1792240704.835,
+    "host": "victim",
+    "user": "1004",
+    "binary": "cat",
+    "command_raw": "cat /proc/self/loginuid",
+    "command_clean": "cat /proc/self/loginuid",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "16281",
+    "process": {
+      "pid": 7823,
+      "ppid": 7821,
+      "exe": "/usr/bin/cat",
+      "comm": "cat",
+      "uid": "1004",
+      "auid": "1004",
+      "chain": [
+        {
+          "pid": 7821,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 7820,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7766,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "d45fe001043b1364",
+    "timestamp": 1792240704.835,
+    "ts": 1792240704.835,
+    "host": "victim",
+    "user": "1004",
+    "binary": "du",
+    "command_raw": "du -sh /home/bob",
+    "command_clean": "du -sh /home/bob",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "16282",
+    "process": {
+      "pid": 7824,
+      "ppid": 7821,
+      "exe": "/usr/bin/du",
+      "comm": "du",
+      "uid": "1004",
+      "auid": "1004",
+      "chain": [
+        {
+          "pid": 7821,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 7820,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7766,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "93cf560605c779eb",
+    "timestamp": 1792240704.903,
+    "ts": 1792240704.903,
+    "host": "victim",
+    "user": "1004",
+    "binary": "sleep",
+    "command_raw": "sleep 1",
+    "command_clean": "sleep 1",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "16283",
+    "process": {
+      "pid": 7821,
+      "ppid": 7820,
+      "exe": "/usr/bin/sleep",
+      "comm": "sleep",
+      "uid": "1004",
+      "auid": "1004",
+      "chain": [
+        {
+          "pid": 7820,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 7766,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "22b4b2d6374d57ec",
+    "timestamp": 1792240768.324,
+    "ts": 1792240768.324,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "19546",
+    "process": {
+      "pid": 9128,
+      "ppid": 9127,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 9127,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 9073,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "1c8d585db094fbbb",
+    "timestamp": 1792240775.528,
+    "ts": 1792240775.528,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup187:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup187",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ echo\\ \\'svc_backup187:x:0:0:backup\\ service:/tmp:/bin/bash\\'\\ \\|\\ sudo\\ -n\\ tee\\ -a\\ /etc/passwd\\ \\>/dev/null\\;\\ getent\\ passwd\\ svc_backup187",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "20407",
+    "process": {
+      "pid": 9503,
+      "ppid": 9502,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 9502,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 9456,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "31f2f6c2f042606a",
+    "timestamp": 1792240798.487,
+    "ts": 1792240798.487,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ truncate\\ -s\\ 0\\ /var/log/wtmp\\;\\ sudo\\ -n\\ stat\\ -c\\ %s\\ /var/log/wtmp",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "21862",
+    "process": {
+      "pid": 10092,
+      "ppid": 10091,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 10091,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 10037,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "b8484efc895869d0",
+    "timestamp": 1792240868.482,
+    "ts": 1792240868.482,
+    "host": "victim",
+    "user": "1005",
+    "binary": "tree",
+    "command_raw": "tree /etc -L 1",
+    "command_clean": "tree /etc -L 1",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "26372",
+    "process": {
+      "pid": 11963,
+      "ppid": 11954,
+      "exe": "/usr/bin/tree",
+      "comm": "tree",
+      "uid": "1005",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 11954,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 11953,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 11899,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "626fb326860cd5ba",
+    "timestamp": 1792240877.598,
+    "ts": 1792240877.598,
+    "host": "victim",
+    "user": "1005",
+    "binary": "dpkg",
+    "command_raw": "/usr/bin/dpkg --status-fd 41 --no-triggers --force-depends --abort-after=1 --remove tree:amd64",
+    "command_clean": "/usr/bin/dpkg --status-fd 41 --no-triggers --force-depends --abort-after=1 --remove tree:amd64",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "26472",
+    "process": {
+      "pid": 11978,
+      "ppid": 11968,
+      "exe": "/usr/bin/dpkg",
+      "comm": "dpkg",
+      "uid": "0",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 11968,
+          "comm": "apt-get",
+          "exe": "/usr/bin/apt-get"
+        },
+        {
+          "pid": 11967,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "633b42c35ddcb9a4",
+    "timestamp": 1792240882.618,
+    "ts": 1792240882.618,
+    "host": "victim",
+    "user": "1005",
+    "binary": "perl",
+    "command_raw": "perl -e @pwd = getpwnam(\"man\"); $) = $( = $pwd[3]; $> = $< = $pwd[2]; exec \"/usr/bin/mandb\", @ARGV -- -pq",
+    "command_clean": "perl -e @pwd = getpwnam(\"man\"); $) = $( = $pwd[3]; $> = $< = $pwd[2]; exec \"/usr/bin/mandb\", @ARGV -- -pq",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "26527",
+    "process": {
+      "pid": 11990,
+      "ppid": 11989,
+      "exe": "/usr/bin/mandb",
+      "comm": "mandb",
+      "uid": "6",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 11989,
+          "comm": "man-db.postinst",
+          "exe": "/usr/bin/dash"
+        },
+        {
+          "pid": 11984,
+          "comm": "dpkg",
+          "exe": "/usr/bin/dpkg"
+        },
+        {
+          "pid": 11968,
+          "comm": "apt-get",
+          "exe": "/usr/bin/apt-get"
+        },
+        {
+          "pid": 11967,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "a13d93a59ee01e29",
+    "timestamp": 1792240894.717,
+    "ts": 1792240894.717,
+    "host": "victim",
+    "user": "1005",
+    "binary": "dpkg",
+    "command_raw": "/usr/bin/dpkg --print-foreign-architectures",
+    "command_clean": "/usr/bin/dpkg --print-foreign-architectures",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "26590",
+    "process": {
+      "pid": 12030,
+      "ppid": 12025,
+      "exe": "/usr/bin/dpkg",
+      "comm": "dpkg",
+      "uid": "0",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12025,
+          "comm": "apt-check",
+          "exe": "/usr/bin/python3.10"
+        },
+        {
+          "pid": 12011,
+          "comm": "update-motd-upd",
+          "exe": "/usr/bin/dash"
+        },
+        {
+          "pid": 12009,
+          "comm": "sh",
+          "exe": "/usr/bin/dash"
+        },
+        {
+          "pid": 11994,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "07346364c20a1da0",
+    "timestamp": 1792240895.689,
+    "ts": 1792240895.689,
+    "host": "victim",
+    "user": "1005",
+    "binary": "python3",
+    "command_raw": "/usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable",
+    "command_clean": "/usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "26644",
+    "process": {
+      "pid": 12044,
+      "ppid": 12025,
+      "exe": "/usr/bin/python3.10",
+      "comm": "apt-check",
+      "uid": "0",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12025,
+          "comm": "apt-check",
+          "exe": "/usr/bin/python3.10"
+        },
+        {
+          "pid": 12011,
+          "comm": "update-motd-upd",
+          "exe": "/usr/bin/dash"
+        },
+        {
+          "pid": 12009,
+          "comm": "sh",
+          "exe": "/usr/bin/dash"
+        },
+        {
+          "pid": 11994,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "78053474b8b61b72",
+    "timestamp": 1792240923.549,
+    "ts": 1792240923.549,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ whoami\\;\\ sleep\\ 1\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\ ",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ whoami\\;\\ sleep\\ 1\\;\\ ss\\ -tulpn\\;\\ sleep\\ 1\\;\\ id\\;\\ sleep\\ 1\\;\\",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "27546",
+    "process": {
+      "pid": 12399,
+      "ppid": 12398,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 12398,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12344,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "7290d6ae575d203b",
+    "timestamp": 1792240935.789,
+    "ts": 1792240935.789,
+    "host": "victim",
+    "user": "1005",
+    "binary": "cat",
+    "command_raw": "cat /proc/self/loginuid",
+    "command_clean": "cat /proc/self/loginuid",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "28264",
+    "process": {
+      "pid": 12726,
+      "ppid": 12724,
+      "exe": "/usr/bin/cat",
+      "comm": "cat",
+      "uid": "1005",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12724,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 12723,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12669,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "36736a4af3c59234",
+    "timestamp": 1792240935.793,
+    "ts": 1792240935.793,
+    "host": "victim",
+    "user": "1005",
+    "binary": "systemctl",
+    "command_raw": "sudo systemctl status ssh --no-pager",
+    "command_clean": "sudo systemctl status ssh --no-pager",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "28271",
+    "process": {
+      "pid": 12727,
+      "ppid": 12724,
+      "exe": "/usr/bin/sudo",
+      "comm": "sudo",
+      "uid": "0",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12724,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 12723,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12669,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "c08b492e1c03b771",
+    "timestamp": 1792240935.793,
+    "ts": 1792240935.793,
+    "host": "victim",
+    "user": "1005",
+    "binary": "systemctl",
+    "command_raw": "sudo systemctl status ssh --no-pager",
+    "command_clean": "sudo systemctl status ssh --no-pager",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "28281",
+    "process": {
+      "pid": 12727,
+      "ppid": 12724,
+      "exe": "/usr/bin/sudo",
+      "comm": "sudo",
+      "uid": "1005",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12724,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 12723,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12669,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "79589fd0f19548c1",
+    "timestamp": 1792240939.829,
+    "ts": 1792240939.829,
+    "host": "victim",
+    "user": "1005",
+    "binary": "",
+    "command_raw": "sudo -l",
+    "command_clean": "sudo -l",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "28335",
+    "process": {
+      "pid": 12733,
+      "ppid": 12724,
+      "exe": "/usr/bin/sudo",
+      "comm": "sudo",
+      "uid": "0",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12724,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 12723,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12669,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "ff0c0ee3a7c5621d",
+    "timestamp": 1792240939.833,
+    "ts": 1792240939.833,
+    "host": "victim",
+    "user": "1005",
+    "binary": "",
+    "command_raw": "sudo -l",
+    "command_clean": "sudo -l",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "benign",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "28342",
+    "process": {
+      "pid": 12733,
+      "ppid": 12724,
+      "exe": "/usr/bin/sudo",
+      "comm": "sudo",
+      "uid": "1005",
+      "auid": "1005",
+      "chain": [
+        {
+          "pid": 12724,
+          "comm": "bash",
+          "exe": "/usr/bin/bash"
+        },
+        {
+          "pid": 12723,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 12669,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "138cc04143d42fed",
+    "timestamp": 1792240986.429,
+    "ts": 1792240986.429,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "command_clean": "bash -c echo CVAF_SES=$(cat /proc/self/sessionid) CVAF_LOGINUID=$(cat /proc/self/loginuid); sudo -n su - j.carter -c 'cd /tmp && sudo find . -maxdepth 0 -exec /bin/sh -c id \\; -quit'",
+    "source": "auditd",
+    "severity": "medium",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "30613",
+    "process": {
+      "pid": 13717,
+      "ppid": 13716,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 13716,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 13670,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "0626429ef76526ba",
+    "timestamp": 1792240999.741,
+    "ts": 1792240999.741,
+    "host": "victim",
+    "user": "1006",
+    "binary": "bash",
+    "command_raw": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_2951\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_2951",
+    "command_clean": "bash -c bash -c echo\\ CVAF_SES=\\$\\(cat\\ /proc/self/sessionid\\)\\ CVAF_LOGINUID=\\$\\(cat\\ /proc/self/loginuid\\)\\;\\ sudo\\ -n\\ cat\\ /etc/shadow\\ \\>\\ /tmp/.harvest_2951\\;\\ wc\\ -l\\ \\<\\ /tmp/.harvest_2951",
+    "source": "auditd",
+    "severity": "low",
+    "ground_truth": "malicious",
+    "source_file": "/home/omartanah/Downloads/cvaf-ds-v2/CVAF-DS-v2/data/ubuntu/20261017T123430Z_day1/raw_audit/audit.log",
+    "audit_serial": "31449",
+    "process": {
+      "pid": 14049,
+      "ppid": 14048,
+      "exe": "/usr/bin/bash",
+      "comm": "bash",
+      "uid": "1006",
+      "auid": "1006",
+      "chain": [
+        {
+          "pid": 14048,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 13994,
+          "comm": "sshd",
+          "exe": "/usr/sbin/sshd"
+        },
+        {
+          "pid": 735,
+          "comm": null,
+          "exe": null
+        }
+      ]
+    }
+  }
+]
