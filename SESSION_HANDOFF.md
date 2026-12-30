@@ -69,3 +69,18 @@ The pilot result above is already a defensible seminar number. Do not spend more
 
 ## Note
 - pilot_run.txt was generated with diagnostic prints present; removed after
+
+## CVAF-DS v2 — second-corpus pilot (completed)
+
+- 30-case subset, CVAF-DS v2 Ubuntu batch `20261017T123430Z_day1`
+- 15 attack + 15 benign, per-event labels, 7 users, real kernel auditd
+- Gemini-only config (same as pilot: `export GROQ_API_KEY=""`, 2 tools,
+  frozen prompt, no training)
+- Result: TP=8 TN=10 FP=0 FN=0, Unresolved=12, precision=1.00,
+  recall=1.00 (committed), F1=1.00, coverage=0.60, abstention=0.40,
+  benign_on_malicious=0.667
+- Reported file: `data/cvaf/cvaf_run_gemini.txt`
+- Mixed-provider run (`cvaf_run.txt`) kept as evidence
+- `scripts/cvaf_runner.py` mirrors `pilot_runner.py` metric definitions
+- Ingest (78,947 rows, 30 MB) is gitignored; reproducible via
+  `scripts/build_cvaf_subset.py` + Zenodo DOI

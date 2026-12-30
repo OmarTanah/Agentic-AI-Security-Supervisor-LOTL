@@ -91,3 +91,34 @@ Hypothesis for the next iteration: adding `get_process_tree` to `REQUIRED_TOOLS`
 - Content-based claims only. Single-user single-day corpus cannot test cross-user baseline discrimination or `is_routine`.
 - Prompt-based classification is fragile; constrained decoding (`with_structured_output()`) is planned follow-up.
 - Groq free tier for `openai/gpt-oss-120b` is 10 RPM / 100 RPD. A 20-case pilot is ~80 calls, one day's quota.
+
+## Second corpus — CVAF-DS v2 (Gemini-only, same config)
+
+CVAF-DS v2 (Zenodo record 23475965, CC BY 4.0) — Ubuntu 22.04 batch
+`20261017T123430Z_day1`. 30 eval cases: 15 `attack` + 15 `benign`
+(per-event labels). Ingest: 78,947 `benign`+`background` events from
+the same batch for baseline history (34.5 s). 7 distinct users in
+ingest, 3 in eval (`1004`, `1005`, `1006`).
+
+| Metric | Pilot | CVAF |
+|---|---:|---:|
+| TP / TN / FP / FN | 4 / 6 / 0 / 1 | 8 / 10 / 0 / 0 |
+| Unresolved | 9 | 12 |
+| Precision (committed) | 1.00 | 1.00 |
+| Recall (committed) | 0.80 | 1.00 |
+| F1 (committed) | 0.889 | 1.00 |
+| Coverage | 0.50 | 0.60 |
+| Abstention | 0.45 | 0.40 |
+| Absolute detection on malicious | 4/10 = 40 % | 8/15 = 53 % |
+
+**Honesty notes:**
+- Precision 1.00 is on n=10 committed verdicts (95 % CI lower bound ~0.70).
+- Recall 1.00 is on committed malicious verdicts only — 7 of 15 malicious
+  cases abstained. Absolute detection rate is 8/15 = 53 %.
+- Same frozen prompt, same 2 required tools, same metric definitions,
+  zero training data as the pilot.
+
+**First CVAF run** (`data/cvaf/cvaf_run.txt`) used the default provider
+chain (Groq primary, Gemini fallback) with 5 transient 403 errors —
+mixed per-case provenance. Superseded by `cvaf_run_gemini.txt`.
+

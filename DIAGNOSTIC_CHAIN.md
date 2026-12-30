@@ -74,3 +74,16 @@ The zero-F1 chain is closed: none of the five/six defects was in scoring, gate, 
 ## Tool usage observation (post-pilot)
 
 `OBSERVATIONS_KEYS` in `pilot_run.txt` shows exactly 2 tool results per case (E1, E2) across all 20 cases. The graph's `REQUIRED_TOOLS = ('check_gtfobins', 'get_user_baseline')`, and the prompt says "Check catalog and baseline" — so `get_process_tree` and `query_wazuh_logs` were not called. This is the primary likely cause of the 4 `missing_tool_evidence` abstentions (cases 1, 11, 12, 16). The remaining 5 abstentions are `opposed_support` and would not be fixed by tool addition alone.
+
+## Post-fix CVAF validation
+
+The fixed six-defect chain was re-run on CVAF-DS v2 (30 cases, single
+Ubuntu batch, Gemini-only, same 2-tool config as pilot):
+
+- TP=8 TN=10 FP=0 FN=0, Unresolved=12
+- Precision 1.00, Recall 1.00 (committed), F1 1.00
+- Coverage 0.60, Abstention 0.40
+- No provider errors (one transient 503 from Gemini, retried successfully)
+
+Validates that the diagnostic chain transfers to an independent corpus
+with per-event labels and multi-user context.
