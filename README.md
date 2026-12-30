@@ -15,11 +15,12 @@ The two demos use synthetic inputs and a scripted always-benign proposal. They d
 
 ## 📖 Documentation
 - [Download/View the Research Paper](docs/research_paper.pdf)
-- [Download the Seminar Presentation (PPTX)](docs/seminar1_presentation.pptx)
+- [Download the Seminar 1 Presentation (PPTX)](docs/seminar1_presentation.pptx)
+- [Download the Seminar 2 Presentation (PPTX)](docs/seminar2_presentation.pptx)
 
 ## 🔬 Technical Documentation
-- [Diagnostic Chain](DIAGNOSTIC_CHAIN.md) — five LLM-layer defects found and fixed, with the raw `stop_reason` / `validation_issues` evidence
-- [Pilot Methodology](PILOT_METHODOLOGY.md) — dataset, selected replay procedure, metric definitions, and abstention-vs-F1 framing
+- [Diagnostic Chain](DIAGNOSTIC_CHAIN.md) — six LLM-layer defects found and fixed, with the raw `stop_reason` / `validation_issues` evidence
+- [Pilot Methodology](PILOT_METHODOLOGY.md) — dataset, selected replay procedure, metric definitions, abstention-vs-F1 framing, and the CVAF-DS v2 second-corpus results
 - [Session Handoff](SESSION_HANDOFF.md)
 
 ## 🏗️ Architecture
@@ -52,6 +53,7 @@ The two demos use synthetic inputs and a scripted always-benign proposal. They d
   - **Process Tree Tool:** auditd-based lineage (works on Windows and Linux; psutil is only used for local events)
   - **Wazuh Log Query Tool:** Indexer/SQLite contextual lookups
   - Evaluation Script (Precision, Recall, F1-Score generation)
+  - **Empirical evaluation on two independent corpora** — pilot (auditd, single-user) and CVAF-DS v2 (per-event labels, multi-user)
 - [ ] **Layer 3: Deterministic Safety Gate** (Planned for Semester 2)
 
 ## 🛠️ Investigation Tools
@@ -60,6 +62,23 @@ The ReAct agent uses the following read-only tools:
 2.  **`get_user_baseline(username, binary)`**: Checks SQLite for anomalies in user behavior.
 3.  **`get_process_tree()`**: Parent chain of the command from the auditd SYSCALL records (and from the running system only when the event comes from this machine). A web server ancestor is evidence.
 4.  **`query_wazuh_logs(query)`**: Queries the Wazuh Indexer (authenticated, certificate-checked) with a SQLite fallback that is clearly marked in the result.
+
+## 📊 Evaluation Results
+
+Both corpora evaluated under identical configuration: Gemini-3.5-flash-lite only, 2 required tools (`check_gtfobins`, `get_user_baseline`), frozen prompt, no training data.
+
+| Metric | Pilot (n=20) | CVAF-DS v2 (n=30) |
+|---|---:|---:|
+| TP / TN / FP / FN | 4 / 6 / 0 / 1 | 8 / 10 / 0 / 0 |
+| Unresolved (investigate) | 9 | 12 |
+| Precision (committed) | 1.00 | 1.00 |
+| Recall (committed) | 0.80 | 1.00 |
+| F1 (committed) | 0.889 | 1.00 |
+| Coverage | 0.50 | 0.60 |
+| Abstention | 0.45 | 0.40 |
+| Absolute detection (malicious) | 40 % | 53 % |
+
+Full analysis in `PILOT_METHODOLOGY.md`; diagnostic chain in `DIAGNOSTIC_CHAIN.md`.
 
 ## ⚙️ How to Run (Full Prototype)
 
@@ -110,17 +129,22 @@ Do not expose Flask development servers publicly. Start a single non-preloaded w
 
 `python scripts/evaluate.py --runs 1 --limit 10` runs the live V4 path on a seeded, class-balanced subset with empty local history. The comparison CLI is documented at the top. The bundled 44 fixtures do not establish production accuracy. The reference baseline is for synthetic comparison only.
 
+The pilot and CVAF-DS v2 evaluations reported above used dedicated runners — `scripts/pilot_runner.py` and `scripts/cvaf_runner.py` — which ingest prior history into the store via `Store.save_event(now=ts)` before evaluating later events. See `PILOT_METHODOLOGY.md` for the exact procedure. The subset builders are `scripts/build_pilot_events.py` and `scripts/build_cvaf_subset.py`.
+
 ## Platform support
 - **Linux:** everything, including `wazuh_forwarder.py` and the Wazuh Manager.
 - **Windows (not verified in this build):** the webhook, the agent, the dashboard, `scripts/evaluate.py` and the tests. The forwarder and Wazuh Manager run on Linux only. On Windows activate the environment with `.venv\Scripts\Activate.ps1` and keep the settings in the `.env` file.
 
 ## Known limitations
 
-- **`evaluate.py` runs with empty history.** `scripts/evaluate.py::_build_alert` passes only `command` and `user`; it never persists events into the store. Every evaluated case has zero user history, so `get_user_baseline` reports `total_commands=0` and `is_routine` never fires.
+- **`evaluate.py` runs with empty history.** `scripts/evaluate.py::_build_alert` passes only `command` and `user`; it never persists events into the store. Every evaluated case has zero user history, so `get_user_baseline` reports `total_commands=0` and `is_routine` never fires. The pilot and CVAF runners bypass this by ingesting history explicitly (`Store.save_event`) before evaluation.
 - **No process context in `evaluate.py` alerts.** `_build_alert` does not populate `process`, so `get_process_tree` returns `source:"none"`. Process-tree-aware evaluation must feed real auditd records through `ProcessTracker.observe`/`context_for` and `normalize()` before invoking `run_agent()`.
 - **Prompt-based classification is fragile.** The agent uses plain `model.invoke(messages)` with a JSON-producing prompt; there is no `with_structured_output()`. Multiple prompt/normaliser fixes were required (see `DIAGNOSTIC_CHAIN.md`).
+- **`get_process_tree` and `query_wazuh_logs` were not called during the pilot or CVAF evaluations.** `REQUIRED_TOOLS` lists only `check_gtfobins` and `get_user_baseline`, and the prompt names only those two. The process-tree evidence half of the architecture was available and its input was populated, but the model never invoked the tool. Adding `'get_process_tree'` to `REQUIRED_TOOLS` is a one-line change and a re-run — planned as next work.
 - **Groq free tier is 10 RPM / 100 RPD** for `openai/gpt-oss-120b` (confirmed from the Groq API logs, not older docs). Gemini `gemini-3.5-flash-lite` is 15 RPM / 500 RPD. Both free tiers exhibit intermittent `APIConnectionError` / `GoogleAPIError` on large prompts due to queueing; a 3-attempt retry with 8s sleep is in `thought_node`.
-- **Pilot result (20 cases, single-day single-user corpus):** precision 1.00, recall 0.80, F1 0.889 on 10 definitive verdicts; coverage 50%, abstention 45%. See `PILOT_METHODOLOGY.md` and `DIAGNOSTIC_CHAIN.md`.
+- **Evaluation results are on small samples.** n=20 (pilot) and n=30 (CVAF-DS v2). Precision 1.00 is on 10 committed verdicts per corpus; the 95 % confidence interval is wide. The CVAF malicious commands also carry a collection-harness session marker as a prefix — a class-distinguishing signal that could not be excluded as a contributor to classification. Full honesty notes are in `PILOT_METHODOLOGY.md`.
+- **Single-day, single-session corpora.** Neither corpus supports temporal cross-day baselines — the pilot is one 32.8-minute capture, CVAF-DS v2 is one batch. `is_routine` (identical command on ≥3 distinct days) cannot fire on this data.
+- **No response capability.** Layers 3 and 4 — the deterministic Safety Gate and the containment/execution layer — are planned for Semester 2. The prototype is investigation-only.
 
 ## 👥 Team
 - **Omar Tanah**
